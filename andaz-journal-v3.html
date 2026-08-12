@@ -1,0 +1,1653 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Andaz Journal — Intelijen Publikasi Keperawatan Scopus & SINTA</title>
+<meta name="description" content="Andaz Journal membantu dosen & peneliti keperawatan menemukan jurnal Scopus dan SINTA paling sesuai: acceptance rate, quartile SJR, akreditasi, open access, dan frekuensi terbit.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2040%2040%27%3E%3Crect%20width%3D%2740%27%20height%3D%2740%27%20rx%3D%2711%27%20fill%3D%27%230A2540%27%2F%3E%3Cpath%20d%3D%27M7%2024h6l3-8%204%2014%203-6h9%27%20stroke%3D%27%23F2B33D%27%20stroke-width%3D%272.6%27%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Figtree:wght@300..900&family=JetBrains+Mono:wght@100..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0A2540; --ink-2:#33506B; --ink-3:#5D7A93;
+  --navy:#071C2C; --navy-2:#0C2A3E; --navy-3:#10374F;
+  --blue:#0F6FB0; --blue-d:#0A558A; --blue-l:#E3F0FA;
+  --teal:#12888C; --amber:#F2B33D; --amber-d:#C9890F;
+  --green:#1C9E6E; --green-l:#E4F6EE; --red:#D6564E; --red-l:#FBEAEA;
+  --bg:#F2F6F9; --card:#FFFFFF; --line:#DBE6EE; --line-2:#C6D6E1;
+  --q1:#14855C; --q2:#2374C6; --q3:#C9890F; --q4:#66788A;
+  --s1:#0F6FB0; --s2:#12888C; --s3:#2374C6; --s4:#7C3AED; --s5:#C9890F; --s6:#66788A;
+  --ease:cubic-bezier(.22,.61,.2,1);
+  --shadow-s:0 2px 10px rgba(10,37,64,.06);
+  --shadow-m:0 10px 34px -8px rgba(10,37,64,.14);
+  --shadow-l:0 28px 70px -20px rgba(7,28,44,.35);
+  --ff-d:'Fraunces',Georgia,serif;
+  --ff-b:'Figtree',system-ui,-apple-system,sans-serif;
+  --ff-m:'JetBrains Mono',ui-monospace,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--ff-b);background:var(--bg);color:var(--ink);font-size:15.5px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body.no-scroll{overflow:hidden}
+::selection{background:var(--amber);color:var(--navy)}
+img,svg{display:block}
+a{color:inherit}
+button{font-family:inherit;cursor:pointer}
+input,textarea,select{font-family:inherit;font-size:inherit;color:inherit}
+:focus-visible{outline:3px solid rgba(15,111,176,.4);outline-offset:2px;border-radius:6px}
+.container{max-width:1180px;margin:0 auto;padding:0 24px}
+.mono{font-family:var(--ff-m)}
+.smallcaps{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+
+[data-reveal]{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--rd,0s)}
+[data-reveal].revealed{opacity:1;transform:none}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:none;border-radius:12px;padding:13px 24px;font-weight:700;font-size:14.5px;letter-spacing:.01em;text-decoration:none;transition:transform .3s var(--ease),box-shadow .3s var(--ease),background .3s;position:relative;overflow:hidden}
+.btn-primary{background:linear-gradient(135deg,#1279BC,#0A558A);color:#fff;box-shadow:0 10px 24px -8px rgba(15,111,176,.55)}
+.btn-primary::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.35) 50%,transparent 60%);transform:translateX(-120%);transition:transform .8s var(--ease)}
+.btn-primary:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 16px 32px -10px rgba(15,111,176,.65)}
+.btn-primary:hover:not(:disabled)::after{transform:translateX(120%)}
+.btn-primary .arr{transition:transform .3s var(--ease)}
+.btn-primary:hover:not(:disabled) .arr{transform:translateX(4px)}
+.btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line-2)}
+.btn-ghost:hover{border-color:var(--blue);color:var(--blue);transform:translateY(-2px)}
+.btn-sm{padding:9px 16px;font-size:13px;border-radius:10px}
+.btn-xs{padding:6px 12px;font-size:12px;border-radius:8px;border:1px solid var(--line-2);background:#fff;font-weight:700;transition:all .25s}
+.btn-xs:hover{border-color:var(--blue);color:var(--blue);transform:translateY(-1px)}
+.btn-xs.danger:hover{border-color:var(--red);color:var(--red)}
+.btn:disabled{opacity:.65;cursor:wait}
+
+.q-badge{display:inline-flex;align-items:center;gap:5px;font-family:var(--ff-m);font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:7px;color:#fff;letter-spacing:.04em}
+.q-badge.q1{background:var(--q1)}.q-badge.q2{background:var(--q2)}.q-badge.q3{background:var(--q3)}.q-badge.q4{background:var(--q4)}
+.s-badge{display:inline-flex;align-items:center;gap:5px;font-family:var(--ff-m);font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:7px;color:#fff;letter-spacing:.04em}
+.s-badge.s1{background:var(--s1)}.s-badge.s2{background:var(--s2)}.s-badge.s3{background:var(--s3)}.s-badge.s4{background:var(--s4)}.s-badge.s5{background:var(--s5)}.s-badge.s6{background:var(--s6)}
+.oa-badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;padding:4px 10px;border-radius:7px;letter-spacing:.02em}
+.oa-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.oa-badge.oa{background:var(--green-l);color:#10764F}
+.oa-badge.hybrid{background:var(--blue-l);color:var(--blue-d)}
+.oa-badge.sub{background:#EDF1F5;color:var(--ink-3)}
+.pub-chip{font-size:11.5px;font-weight:700;color:var(--ink-3);background:#F1F6FA;border:1px solid var(--line);padding:4px 10px;border-radius:7px}
+.hot-tag{display:inline-flex;align-items:center;gap:5px;background:var(--green-l);color:#10764F;font-size:11px;font-weight:800;padding:4px 10px;border-radius:7px}
+.prio-tag{display:inline-flex;align-items:center;gap:5px;background:#FFF9EC;color:var(--amber-d);border:1px solid rgba(242,179,61,.4);font-size:11px;font-weight:800;padding:4px 10px;border-radius:7px}
+
+#topnav{position:fixed;top:0;left:0;right:0;z-index:120;background:rgba(7,28,44,.72);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08)}
+.nav-in{display:flex;align-items:center;gap:26px;height:68px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
+.brand-txt{line-height:1.05}
+.brand-txt b{font-family:var(--ff-d);font-weight:640;font-size:19px;letter-spacing:.01em}
+.brand-txt span{display:block;font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:rgba(234,243,250,.55);font-weight:700}
+.nav-links{display:flex;gap:4px;margin-left:auto;align-items:center}
+.nav-links a,.nav-links button{background:none;border:none;color:rgba(234,243,250,.75);text-decoration:none;font-weight:600;font-size:14px;padding:8px 14px;border-radius:9px;transition:all .25s}
+.nav-links a:hover,.nav-links button:hover{color:#fff;background:rgba(255,255,255,.08)}
+.nav-links .active{color:var(--amber)}
+.nav-badge{font-family:var(--ff-m);font-size:10px;color:var(--amber);border:1px solid rgba(242,179,61,.4);padding:4px 9px;border-radius:20px;letter-spacing:.08em;margin-left:8px}
+
+.view{display:none}
+.view.active{display:block;animation:viewIn .55s var(--ease)}
+@keyframes viewIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+.hero{position:relative;background:radial-gradient(1000px 560px at 88% -12%,rgba(18,136,140,.38),transparent 62%),radial-gradient(760px 520px at -8% 108%,rgba(15,111,176,.32),transparent 60%),linear-gradient(160deg,#071C2C 0%,#0A2740 60%,#0B2C44 100%);color:#EAF3FA;padding:150px 0 90px;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:46px 46px;mask-image:radial-gradient(ellipse 90% 80% at 50% 20%,#000 30%,transparent 78%);pointer-events:none}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;pointer-events:none;animation:drift 12s ease-in-out infinite alternate}
+.orb-1{width:380px;height:380px;background:rgba(18,136,140,.5);top:-120px;right:6%}
+.orb-2{width:300px;height:300px;background:rgba(242,179,61,.22);bottom:-90px;left:12%;animation-delay:-5s}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(34px,-26px) scale(1.08)}}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.06fr .94fr;gap:56px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:var(--amber);margin-bottom:22px}
+.eyebrow::before{content:'';width:34px;height:1.5px;background:var(--amber)}
+.hero h1{font-family:var(--ff-d);font-weight:600;font-size:clamp(36px,4.6vw,58px);line-height:1.06;letter-spacing:-.015em;color:#F6FAFD}
+.hero h1 em{font-style:italic;color:var(--amber);font-weight:560}
+.line-mask{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.line-mask>span{display:block;transform:translateY(112%);animation:rise .95s var(--ease) forwards;animation-delay:var(--d,0s)}
+@keyframes rise{to{transform:none}}
+.hero-sub{margin:24px 0 34px;font-size:16.5px;color:rgba(223,236,246,.78);max-width:560px;line-height:1.7}
+.hero-sub b{color:#fff}
+.hero-trust{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.trust-pill{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:rgba(234,243,250,.85);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);padding:8px 14px;border-radius:30px}
+.trust-pill svg{color:var(--amber)}
+
+.search-card{background:#fff;border-radius:22px;padding:28px;color:var(--ink);box-shadow:var(--shadow-l);border:1px solid rgba(255,255,255,.6)}
+.search-card .sc-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;gap:10px}
+.search-card .sc-head b{font-family:var(--ff-d);font-size:19px;font-weight:640}
+.sc-head .dot-live{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:800;color:var(--green);letter-spacing:.08em;white-space:nowrap}
+.dot-live i{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(28,158,110,.5)}50%{box-shadow:0 0 0 6px rgba(28,158,110,0)}}
+.f-label{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);margin:14px 0 7px}
+.f-count{font-family:var(--ff-m);font-size:11px;font-weight:400;text-transform:none;letter-spacing:0;color:var(--ink-3)}
+.f-count.warn{color:var(--amber-d)}
+.inp{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 15px;font-size:14.5px;background:#FBFDFE;transition:border-color .25s,box-shadow .25s;resize:vertical}
+.inp:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(15,111,176,.14);background:#fff}
+.inp.err{border-color:var(--red);animation:shake .45s}
+@keyframes shake{0%,100%{transform:none}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+textarea.inp{min-height:118px;line-height:1.55}
+.ex-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0 4px}
+.ex-row .lbl{font-size:12px;font-weight:700;color:var(--ink-3)}
+.ex-chip{border:1.5px solid var(--line);background:#fff;border-radius:30px;padding:6px 13px;font-size:12px;font-weight:700;color:var(--ink-2);transition:all .25s}
+.ex-chip:hover{border-color:var(--amber-d);color:var(--amber-d);background:#FFF9EC;transform:translateY(-2px)}
+.adv-toggle{width:100%;margin-top:16px;background:none;border:none;color:var(--blue);font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;gap:8px;padding:9px;border-radius:10px;transition:background .25s}
+.adv-toggle:hover{background:var(--blue-l)}
+.adv-toggle .chev{transition:transform .35s var(--ease)}
+.adv-toggle.open .chev{transform:rotate(180deg)}
+.adv-panel{max-height:0;overflow:hidden;transition:max-height .5s var(--ease)}
+.adv-panel.open{max-height:420px}
+.adv-inner{padding:16px 0 6px;border-top:1px dashed var(--line);margin-top:12px}
+.chip-group{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.fchip{border:1.5px solid var(--line);background:#fff;border-radius:9px;padding:7px 13px;font-size:12.5px;font-weight:700;color:var(--ink-2);transition:all .22s}
+.fchip:hover{border-color:var(--blue)}
+.fchip.on{background:var(--ink);border-color:var(--ink);color:#fff;transform:translateY(-1px)}
+.fchip.on.q1{background:var(--q1);border-color:var(--q1)}.fchip.on.q2{background:var(--q2);border-color:var(--q2)}.fchip.on.q3{background:var(--q3);border-color:var(--q3)}.fchip.on.q4{background:var(--q4);border-color:var(--q4)}
+.form-err{display:none;color:var(--red);font-size:13px;font-weight:700;margin-top:10px}
+.form-err.show{display:block;animation:shake .45s}
+.btn-search{width:100%;margin-top:16px;padding:16px;font-size:15.5px;border-radius:14px}
+
+.tab-row{display:flex;gap:8px;margin-bottom:18px;border-bottom:2px solid var(--line);padding-bottom:8px}
+.tab-btn{background:none;border:none;font-family:var(--ff-b);font-size:14px;font-weight:700;color:var(--ink-3);padding:8px 18px;border-radius:10px;transition:all .25s;position:relative}
+.tab-btn:hover{color:var(--ink)}
+.tab-btn.active{color:var(--blue);background:var(--blue-l)}
+.tab-btn.active::after{content:'';position:absolute;bottom:-10px;left:18px;right:18px;height:2.5px;background:var(--blue);border-radius:2px}
+
+.hero-stage{position:relative;height:520px}
+.stage-ring{position:absolute;width:460px;height:460px;border:1.5px dashed rgba(255,255,255,.14);border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%);animation:spin 60s linear infinite}
+.stage-ring.r2{width:340px;height:340px;animation-duration:44s;animation-direction:reverse}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.f-card{position:absolute;background:rgba(255,255,255,.97);color:var(--ink);border-radius:16px;padding:16px 18px;width:270px;box-shadow:0 30px 60px -18px rgba(3,15,26,.6);animation:floaty 7s ease-in-out infinite alternate}
+.f-card .fc-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px}
+.f-card h4{font-family:var(--ff-d);font-size:15.5px;font-weight:640;line-height:1.3;margin-bottom:10px}
+.f-card .fc-mets{display:flex;gap:14px;font-family:var(--ff-m);font-size:11px;color:var(--ink-2)}
+.f-card .fc-mets b{display:block;font-size:14px;color:var(--ink)}
+.f-card .fc-bar{height:5px;border-radius:4px;background:#EAF1F6;margin-top:12px;overflow:hidden}
+.f-card .fc-bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--blue),var(--teal));width:var(--w,80%);animation:grow 1.6s var(--ease) .8s both}
+@keyframes grow{from{width:0}}
+.fc-1{top:6%;left:4%;transform:rotate(-6deg);z-index:3}
+.fc-2{top:36%;right:-2%;transform:rotate(4deg);z-index:2;animation-delay:-2.4s}
+.fc-3{bottom:4%;left:12%;transform:rotate(-2deg);z-index:1;animation-delay:-4.2s}
+@keyframes floaty{from{translate:0 -9px}to{translate:0 11px}}
+.f-chip{position:absolute;background:var(--navy-3);border:1px solid rgba(242,179,61,.5);color:var(--amber);font-family:var(--ff-m);font-size:12px;font-weight:700;padding:8px 14px;border-radius:30px;box-shadow:0 14px 30px -10px rgba(3,15,26,.6);animation:floaty 5.4s ease-in-out infinite alternate;z-index:4}
+.fchip-a{top:-2%;right:16%}
+.fchip-b{bottom:20%;right:6%;animation-delay:-2s}
+.fchip-c{top:44%;left:-3%;animation-delay:-3.4s;background:var(--amber);color:var(--navy);border-color:var(--amber)}
+
+.marquee{background:var(--navy);border-top:1px solid rgba(255,255,255,.06);padding:20px 0;overflow:hidden;position:relative}
+.marquee::before,.marquee::after{content:'';position:absolute;top:0;bottom:0;width:120px;z-index:2;pointer-events:none}
+.marquee::before{left:0;background:linear-gradient(90deg,var(--navy),transparent)}
+.marquee::after{right:0;background:linear-gradient(-90deg,var(--navy),transparent)}
+.mq-track{display:flex;gap:64px;width:max-content;animation:mq 34s linear infinite}
+.marquee:hover .mq-track{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.mq-item{font-family:var(--ff-d);font-style:italic;font-size:16px;color:rgba(234,243,250,.42);white-space:nowrap;display:flex;align-items:center;gap:64px}
+.mq-item::after{content:'✦';font-style:normal;font-size:10px;color:rgba(242,179,61,.5)}
+
+.section{padding:96px 0}
+.sec-head{max-width:640px;margin-bottom:52px}
+.sec-head .eyebrow{color:var(--teal)}
+.sec-head .eyebrow::before{background:var(--teal)}
+.sec-head h2{font-family:var(--ff-d);font-weight:620;font-size:clamp(28px,3.2vw,40px);line-height:1.15;letter-spacing:-.01em}
+.sec-head p{margin-top:14px;color:var(--ink-2);font-size:16px}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.feat-card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:32px 28px;transition:transform .4s var(--ease),box-shadow .4s var(--ease),border-color .4s;overflow:hidden}
+.feat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--teal));transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.feat-card:hover{transform:translateY(-7px);box-shadow:var(--shadow-m);border-color:transparent}
+.feat-card:hover::before{transform:scaleX(1)}
+.feat-num{font-family:var(--ff-d);font-style:italic;font-size:15px;color:var(--amber-d);margin-bottom:20px;display:block}
+.feat-icon{width:52px;height:52px;border-radius:14px;background:var(--blue-l);color:var(--blue-d);display:flex;align-items:center;justify-content:center;margin-bottom:20px;transition:all .4s var(--ease)}
+.feat-card:hover .feat-icon{background:var(--ink);color:var(--amber);transform:rotate(-6deg) scale(1.05)}
+.feat-card h3{font-family:var(--ff-d);font-size:20px;font-weight:640;margin-bottom:10px}
+.feat-card p{color:var(--ink-2);font-size:14.5px}
+.stats-band{background:radial-gradient(600px 300px at 90% 0%,rgba(18,136,140,.35),transparent 60%),linear-gradient(140deg,#071C2C,#0C3148);border-radius:26px;padding:54px 48px;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;color:#EAF3FA;box-shadow:var(--shadow-l);position:relative;overflow:hidden}
+.stats-band::after{content:'ANDAZ';position:absolute;right:-30px;bottom:-56px;font-family:var(--ff-d);font-style:italic;font-size:170px;color:rgba(255,255,255,.028);letter-spacing:.04em;pointer-events:none}
+.stat .st-num{font-family:var(--ff-d);font-weight:600;font-size:46px;color:var(--amber);line-height:1;font-variant-numeric:tabular-nums}
+.stat .st-lbl{margin-top:10px;font-size:13px;color:rgba(223,236,246,.72);font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:step}
+.step-card{position:relative;padding:28px 24px;background:var(--card);border:1px solid var(--line);border-radius:18px;transition:transform .35s var(--ease),box-shadow .35s}
+.step-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-m)}
+.step-card::before{counter-increment:step;content:'0' counter(step);font-family:var(--ff-d);font-style:italic;font-size:42px;color:transparent;-webkit-text-stroke:1.3px var(--blue);display:block;margin-bottom:16px;opacity:.9}
+.step-card h4{font-size:16px;font-weight:800;margin-bottom:8px}
+.step-card p{font-size:13.5px;color:var(--ink-2)}
+.step-card:not(:last-child)::after{content:'→';position:absolute;right:-17px;top:50%;transform:translateY(-50%);color:var(--blue);font-weight:800;z-index:2}
+
+.results-page{padding:110px 0 80px;min-height:100vh}
+.results-wrap{display:grid;grid-template-columns:280px 1fr;gap:28px;align-items:start}
+.filter-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;position:sticky;top:88px;box-shadow:var(--shadow-s)}
+.filter-card h3{font-family:var(--ff-d);font-size:18px;font-weight:640;display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.filter-card h3 button{background:none;border:none;color:var(--blue);font-size:12px;font-weight:800}
+.fsec{padding:16px 0;border-bottom:1px dashed var(--line)}
+.fsec:last-of-type{border-bottom:none}
+.fsec>label,.fsec>.flab{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--ink-3);margin-bottom:11px}
+.check-row{display:flex;align-items:center;gap:9px;padding:6px 0;font-size:13.5px;font-weight:600;color:var(--ink-2);cursor:pointer;transition:color .2s}
+.check-row:hover{color:var(--ink)}
+.check-row input{width:16px;height:16px;accent-color:var(--blue);cursor:pointer}
+.pub-list{max-height:186px;overflow:auto;padding-right:6px}
+.pub-list::-webkit-scrollbar{width:5px}.pub-list::-webkit-scrollbar-thumb{background:var(--line-2);border-radius:4px}
+.acc-val{font-family:var(--ff-m);font-size:13px;font-weight:700;color:var(--blue)}
+input[type=range]{width:100%;accent-color:var(--blue);cursor:pointer}
+.flt-note{font-size:11.5px;color:var(--ink-3);margin-top:12px;line-height:1.5}
+.mobile-filter-btn{display:none}
+.results-head{margin-bottom:24px}
+.crumb-back{background:none;border:none;color:var(--ink-3);font-weight:700;font-size:13px;display:inline-flex;gap:7px;align-items:center;margin-bottom:14px;transition:color .2s}
+.crumb-back:hover{color:var(--blue)}
+.results-head h2{font-family:var(--ff-d);font-size:clamp(24px,3vw,34px);font-weight:620;letter-spacing:-.01em}
+.res-summary{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px;font-size:13.5px;color:var(--ink-2)}
+.res-summary .count-pill{background:var(--ink);color:#fff;font-weight:800;font-size:12.5px;padding:6px 13px;border-radius:30px}
+.lang-pill{background:var(--blue-l);color:var(--blue-d);font-weight:800;font-size:12px;padding:6px 13px;border-radius:30px}
+.kw-wrap{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-top:12px}
+.kw-wrap .lbl{font-size:12px;font-weight:800;color:var(--ink-3)}
+.kw-chip{font-family:var(--ff-m);font-size:11.5px;background:#fff;border:1px solid var(--line);color:var(--teal);font-weight:700;padding:5px 11px;border-radius:7px}
+.results-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.jcard{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s;animation:cardIn .6s var(--ease) both;animation-delay:var(--d,0s)}
+@keyframes cardIn{from{opacity:0;transform:translateY(22px) scale(.985)}to{opacity:1;transform:none}}
+.jcard:hover{transform:translateY(-5px);box-shadow:var(--shadow-m);border-color:var(--line-2)}
+.jc-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.jc-top .idx{margin-left:auto;font-family:var(--ff-m);font-size:11px;color:var(--ink-3)}
+.jcard h3{font-family:var(--ff-d);font-size:20px;font-weight:640;line-height:1.3;letter-spacing:-.005em;margin-bottom:6px}
+.jcard h3 a{text-decoration:none;transition:color .2s;cursor:pointer}
+.jcard h3 a:hover{color:var(--blue)}
+.jc-issn{font-family:var(--ff-m);font-size:11.5px;color:var(--ink-3);margin-bottom:16px}
+.jc-metrics{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;background:#F7FAFC;border:1px solid var(--line);border-radius:13px;padding:13px 14px;margin-bottom:16px}
+.jc-m .mv{font-family:var(--ff-m);font-size:14px;font-weight:700;line-height:1.2}
+.jc-m .mk{font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);font-weight:800;margin-top:3px}
+.acc-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;vertical-align:1px}
+.acc-hi{background:var(--green)}.acc-md{background:var(--amber-d)}.acc-lo{background:var(--red)}
+.jc-foot{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-top:16px;border-top:1px dashed var(--line)}
+.ring-box{display:flex;align-items:center;gap:11px}
+.ring-svg{width:56px;height:56px}
+.ring-bg{fill:none;stroke:#E7EFF5;stroke-width:5}
+.ring-fg{fill:none;stroke:var(--blue);stroke-width:5;stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset 1.2s var(--ease)}
+.ring-fg.hi{stroke:var(--green)}
+.ring-t{font-family:var(--ff-m);font-size:15px;font-weight:700;fill:var(--ink)}
+.ring-lbl{font-size:11px;color:var(--ink-3);font-weight:700;line-height:1.35}
+.ring-lbl b{display:block;font-size:12.5px;color:var(--ink)}
+.jc-btns{display:flex;gap:9px}
+.empty-state{background:var(--card);border:1.5px dashed var(--line-2);border-radius:20px;padding:70px 30px;text-align:center}
+.empty-state .big{font-family:var(--ff-d);font-style:italic;font-size:60px;color:var(--line-2);line-height:1}
+.empty-state h3{font-family:var(--ff-d);font-size:24px;font-weight:640;margin:16px 0 8px}
+.empty-state p{color:var(--ink-2);margin-bottom:22px}
+
+.detail-page{padding:110px 0 80px;background:linear-gradient(180deg,#EAF1F6 0%,var(--bg) 340px)}
+.dt-hero{margin-bottom:30px}
+.dt-badges{display:flex;flex-wrap:wrap;gap:9px;margin:16px 0}
+.dt-hero h1{font-family:var(--ff-d);font-size:clamp(26px,3.4vw,40px);font-weight:620;line-height:1.14;letter-spacing:-.012em;max-width:840px}
+.dt-pub{color:var(--ink-2);font-weight:700;margin-top:8px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.dt-grid{display:grid;grid-template-columns:1.42fr 1fr;gap:24px;align-items:start}
+.dt-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;margin-bottom:22px;box-shadow:var(--shadow-s)}
+.dt-card h3{font-family:var(--ff-d);font-size:19px;font-weight:640;margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.dt-card h3 .tick{width:22px;height:22px;border-radius:6px;background:var(--blue-l);color:var(--blue-d);display:inline-flex;align-items:center;justify-content:center;font-size:12px}
+.tile-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.tile{background:#F7FAFC;border:1px solid var(--line);border-radius:14px;padding:16px}
+.tile .tv{font-family:var(--ff-m);font-size:21px;font-weight:700;line-height:1.1}
+.tile .tk{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);font-weight:800;margin-top:6px}
+.tile .ts{font-size:11.5px;color:var(--ink-2);margin-top:5px}
+.prob-banner{display:flex;gap:13px;align-items:flex-start;border-radius:13px;padding:15px 17px;font-size:13.5px;line-height:1.55;margin-bottom:18px;border:1px solid}
+.prob-banner b{display:block;font-size:14px;margin-bottom:2px}
+.pb-green{background:var(--green-l);border-color:#BFE7D4;color:#0E5E42}
+.pb-amber{background:#FCF3E1;border-color:#F0DDB4;color:#8A6207}
+.pb-red{background:var(--red-l);border-color:#F3CDC9;color:#9E3A34}
+.topic-chips{display:flex;flex-wrap:wrap;gap:8px}
+.topic-chip{background:var(--blue-l);color:var(--blue-d);font-size:12.5px;font-weight:700;padding:7px 13px;border-radius:9px;transition:all .25s}
+.topic-chip:hover{background:var(--ink);color:#fff;transform:translateY(-2px)}
+.dt-scope{color:var(--ink-2);line-height:1.75;font-size:15px}
+.dt-side{position:sticky;top:88px}
+.meta-list{list-style:none}
+.meta-list li{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.meta-list li:last-child{border-bottom:none}
+.meta-list .k{color:var(--ink-3);font-weight:700}
+.meta-list .v{font-weight:700;text-align:right;font-family:var(--ff-m);font-size:12.5px}
+.dt-cta{display:grid;gap:10px;margin-top:18px}
+
+.modal-backdrop{position:fixed;inset:0;z-index:200;background:rgba(6,20,30,.6);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:24px}
+.modal-backdrop.open{display:flex;animation:fadeIn .3s}
+@keyframes fadeIn{from{opacity:0}}
+.modal{background:#fff;border-radius:20px;width:min(600px,100%);max-height:88vh;overflow:auto;padding:30px;animation:popIn .4s var(--ease)}
+@keyframes popIn{from{opacity:0;transform:translateY(20px) scale(.97)}}
+.modal h3{font-family:var(--ff-d);font-size:22px;font-weight:640;margin-bottom:20px}
+.m-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.m-field{margin-bottom:14px}
+.m-field label{display:block;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-bottom:6px}
+.modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}
+
+#loadingOverlay{position:fixed;inset:0;z-index:300;background:rgba(6,20,30,.78);backdrop-filter:blur(12px);display:none;align-items:center;justify-content:center;padding:24px}
+#loadingOverlay.show{display:flex;animation:fadeIn .35s}
+.ld-card{background:#fff;border-radius:22px;width:min(460px,100%);padding:34px;box-shadow:var(--shadow-l)}
+.ld-logo{display:flex;align-items:center;gap:12px;margin-bottom:24px}
+.ld-logo .pulse-ico{animation:heartbeat 1.2s ease-in-out infinite}
+@keyframes heartbeat{0%,100%{transform:scale(1)}12%{transform:scale(1.14)}24%{transform:scale(1)}36%{transform:scale(1.1)}48%{transform:scale(1)}}
+.ld-logo b{font-family:var(--ff-d);font-size:19px;font-weight:640}
+.ld-steps{list-style:none;display:grid;gap:13px;margin-bottom:24px}
+.ld-steps li{display:flex;gap:12px;align-items:center;font-size:14px;font-weight:600;color:var(--ink-3);transition:color .3s}
+.ld-steps .dot{width:24px;height:24px;border-radius:50%;border:2px solid var(--line-2);display:flex;align-items:center;justify-content:center;font-size:12px;color:transparent;transition:all .35s var(--ease);flex-shrink:0}
+.ld-steps li.active{color:var(--ink)}
+.ld-steps li.active .dot{border-color:var(--blue);border-top-color:transparent;animation:spinDot .8s linear infinite}
+@keyframes spinDot{to{transform:rotate(360deg)}}
+.ld-steps li.done{color:var(--ink)}
+.ld-steps li.done .dot{background:var(--green);border-color:var(--green);color:#fff;animation:popCheck .4s var(--ease)}
+@keyframes popCheck{0%{transform:scale(.4)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+.ld-kw{display:none;flex-wrap:wrap;gap:6px;margin:-10px 0 20px;padding-left:36px}
+.ld-kw.show{display:flex}
+.ld-bar{height:6px;background:#EDF3F7;border-radius:6px;overflow:hidden}
+.ld-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--teal));border-radius:6px;transition:width .5s var(--ease)}
+.ld-pct{font-family:var(--ff-m);font-size:12px;color:var(--ink-3);text-align:right;margin-top:8px}
+
+#toasts{position:fixed;bottom:24px;right:24px;z-index:400;display:flex;flex-direction:column;gap:10px}
+.toast{background:var(--navy);color:#EAF3FA;border-radius:13px;padding:14px 18px;display:flex;gap:11px;align-items:center;font-size:13.5px;font-weight:600;box-shadow:var(--shadow-l);animation:toastIn .45s var(--ease);max-width:360px;border-left:4px solid var(--teal)}
+.toast.ok{border-left-color:var(--green)}
+.toast.warn{border-left-color:var(--amber)}
+.toast.out{animation:toastOut .4s var(--ease) forwards}
+@keyframes toastIn{from{opacity:0;transform:translateX(60px)}}
+@keyframes toastOut{to{opacity:0;transform:translateX(60px)}}
+
+footer{background:var(--navy);color:rgba(223,236,246,.7);padding:64px 0 0}
+.ft-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;padding-bottom:48px}
+.ft-grid h5{color:#fff;font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:16px}
+.ft-grid a{display:block;text-decoration:none;font-size:13.5px;padding:4.5px 0;transition:color .2s,transform .2s}
+.ft-grid a:hover{color:var(--amber);transform:translateX(3px)}
+.ft-brand p{font-size:13.5px;line-height:1.7;margin-top:14px;max-width:300px}
+.ft-bottom{border-top:1px solid rgba(255,255,255,.09);padding:20px 0;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:12px;color:rgba(223,236,246,.45)}
+
+@media(max-width:1020px){
+  .hero-grid{grid-template-columns:1fr;gap:20px}
+  .hero-stage{display:none}
+  .feat-grid{grid-template-columns:1fr}
+  .stats-band{grid-template-columns:repeat(2,1fr);padding:40px 30px}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .step-card:not(:last-child)::after{display:none}
+  .results-wrap{grid-template-columns:1fr}
+  .filter-card{position:static;display:none}
+  .filter-card.mob-open{display:block;animation:viewIn .4s}
+  .mobile-filter-btn{display:inline-flex}
+  .dt-grid{grid-template-columns:1fr}
+  .dt-side{position:static}
+  .ft-grid{grid-template-columns:1fr 1fr}
+  .results-grid{grid-template-columns:1fr}
+  .jc-metrics{grid-template-columns:repeat(3,1fr)}
+  .tile-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:640px){
+  .nav-links a.hide-m,.nav-links .nav-badge{display:none}
+  .section{padding:66px 0}
+  .m-row{grid-template-columns:1fr}
+  .hero{padding-top:120px}
+  .stats-band{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  [data-reveal]{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<nav id="topnav">
+  <div class="container nav-in">
+    <a class="brand" href="#" data-action="nav" data-view="home">
+      <svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true">
+        <rect width="40" height="40" rx="11" fill="#0F6FB0"/>
+        <path d="M7 24h6l3-8 4 14 3-6h9" stroke="#F2B33D" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="32" cy="11" r="2.6" fill="#fff"/>
+      </svg>
+      <span class="brand-txt"><b>Andaz Journal</b><span>Scopus & SINTA Intelligence</span></span>
+    </a>
+    <span class="nav-badge">SCOPUS • SINTA 2024</span>
+    <div class="nav-links">
+      <a href="#" data-action="nav" data-view="home" class="active">Beranda</a>
+      <a href="#" data-action="scroll-how" class="hide-m">Cara Kerja</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+<!-- ============ HOME ============ -->
+<section id="view-home" class="view active">
+  <div class="hero">
+    <div class="orb orb-1"></div><div class="orb orb-2"></div>
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">Platform Intelijen Publikasi Keperawatan</span>
+        <h1>
+          <span class="line-mask" style="--d:.05s"><span>Temukan Jurnal</span></span>
+          <span class="line-mask" style="--d:.18s"><span><em>Scopus & SINTA</em> Terbaik</span></span>
+          <span class="line-mask" style="--d:.31s"><span>untuk Naskah Anda</span></span>
+        </h1>
+        <p class="hero-sub">Tempel judul &amp; abstrak Anda. Andaz Journal menganalisisnya dengan <b>semantic matching</b> dan merekomendasikan jurnal paling relevan — lengkap dengan <b>acceptance rate</b>, kuartil SJR, status akreditasi SINTA, akses terbuka, dan frekuensi terbit dari <b>91+ jurnal keperawatan</b> terkurasi.</p>
+
+        <form class="search-card" id="searchForm" novalidate>
+          <div class="sc-head"><b>Analisis Naskah Anda</b><span class="dot-live"><i></i>ENGINE AKTIF</span></div>
+
+          <div class="tab-row" id="searchTabs">
+            <button type="button" class="tab-btn active" data-tab="scopus"><i class="fas fa-globe" style="margin-right:6px"></i>Scopus</button>
+            <button type="button" class="tab-btn" data-tab="sinta"><i class="fas fa-flag" style="margin-right:6px"></i>SINTA</button>
+          </div>
+
+          <label class="f-label" for="inpTitle">Judul Naskah <span class="f-count" id="cntTitle">0/300</span></label>
+          <input class="inp" id="inpTitle" maxlength="300" placeholder="cth. The Effect of Telehealth on Diabetes Self-Management…" autocomplete="off">
+          <label class="f-label" for="inpAbstract">Abstrak <span class="f-count" id="cntAbstract">0/3000</span></label>
+          <textarea class="inp" id="inpAbstract" maxlength="3000" placeholder="Tempel abstrak lengkap (latar belakang, metode, hasil, kesimpulan) dalam Bahasa Indonesia atau Inggris…"></textarea>
+          <div class="ex-row">
+            <span class="lbl">Coba contoh:</span>
+            <button type="button" class="ex-chip" data-action="fill-sample" data-ex="0">🩺 Telehealth &amp; Diabetes</button>
+            <button type="button" class="ex-chip" data-action="fill-sample" data-ex="1">🕊️ Paliatif &amp; Etik</button>
+            <button type="button" class="ex-chip" data-action="fill-sample" data-ex="2">🧠 Burnout &amp; Manajemen</button>
+            <button type="button" class="ex-chip" data-action="fill-sample" data-ex="3">🎓 Simulasi Pendidikan</button>
+          </div>
+          <button type="button" class="adv-toggle" id="advToggle" data-action="toggle-adv">
+            <span>Filter lanjutan — kuartil, akses, acceptance rate</span>
+            <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="adv-panel" id="advPanel">
+            <div class="adv-inner" id="advInner">
+              <!-- Dynamic filter content based on active tab -->
+            </div>
+          </div>
+          <div class="form-err" id="formErr">Judul dan abstrak wajib diisi untuk memulai analisis.</div>
+          <button class="btn btn-primary btn-search" type="submit" id="btnSearch">Cari Jurnal Scopus <span class="arr">→</span></button>
+        </form>
+
+        <div class="hero-trust">
+          <span class="trust-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>64 jurnal Scopus terkurasi</span>
+          <span class="trust-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>27 jurnal SINTA terakreditasi</span>
+          <span class="trust-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Acceptance rate terverifikasi</span>
+        </div>
+      </div>
+
+      <div class="hero-stage" aria-hidden="true">
+        <div class="stage-ring"></div><div class="stage-ring r2"></div>
+        <div class="f-card fc-1">
+          <div class="fc-top"><span class="pub-chip">Elsevier</span><span class="q-badge sm q1">Q1</span></div>
+          <h4>International Journal of Nursing Studies</h4>
+          <div class="fc-mets"><span><b>1.82</b>SJR</span><span><b>132</b>H-index</span><span><b>18%</b>Acc.</span></div>
+          <div class="fc-bar"><i style="--w:92%"></i></div>
+        </div>
+        <div class="f-card fc-2">
+          <div class="fc-top"><span class="pub-chip">Taylor &amp; Francis</span><span class="oa-badge sm hybrid">Hybrid</span></div>
+          <h4>Issues in Mental Health Nursing</h4>
+          <div class="fc-mets"><span><b>0.53</b>SJR</span><span><b>54</b>H-index</span><span><b>37%</b>Acc.</span></div>
+          <div class="fc-bar"><i style="--w:70%"></i></div>
+        </div>
+        <div class="f-card fc-3">
+          <div class="fc-top"><span class="pub-chip">Sage</span><span class="q-badge sm q1">Q1</span></div>
+          <h4>Journal of Family Nursing</h4>
+          <div class="fc-mets"><span><b>0.88</b>SJR</span><span><b>58</b>H-index</span><span><b>22%</b>Acc.</span></div>
+          <div class="fc-bar"><i style="--w:78%"></i></div>
+        </div>
+        <span class="f-chip fchip-a">SJR ↑ 1.82</span>
+        <span class="f-chip fchip-b">Emerald • Leadership</span>
+        <span class="f-chip fchip-c">Skor Relevansi 94</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="mq-track" id="mqTrack">
+      <span class="mq-item">ELSEVIER</span><span class="mq-item">WILEY</span><span class="mq-item">SAGE PUBLICATIONS</span><span class="mq-item">TAYLOR &amp; FRANCIS</span><span class="mq-item">EMERALD PUBLISHING</span><span class="mq-item">SPRINGER NATURE</span><span class="mq-item">WOLTERS KLUWER</span><span class="mq-item">LIPPINCOTT</span><span class="mq-item">SLACK INC.</span><span class="mq-item">BMC</span><span class="mq-item">SINTA</span><span class="mq-item">DOAJ</span>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="container">
+      <div class="sec-head" data-reveal>
+        <span class="eyebrow">Mengapa Andaz Journal</span>
+        <h2>Transparansi penuh sebelum Anda submit</h2>
+        <p>Keputusan memilih jurnal seharusnya berbasis data, bukan tebakan. Kami menggabungkan metrik Scopus, SCImago, SINTA, dan data lapangan menjadi satu rekomendasi cerdas.</p>
+      </div>
+      <div class="feat-grid">
+        <div class="feat-card" data-reveal style="--rd:.05s">
+          <span class="feat-num">No. 01</span>
+          <div class="feat-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg></div>
+          <h3>Data Scopus &amp; SINTA Valid</h3>
+          <p>Kuartil Q1–Q4, nilai SJR, H-index, dan akreditasi SINTA S1–S6 divalidasi dari dataset resmi. Prioritas pada Sage, Taylor &amp; Francis, Wolters Kluwer, dan Emerald.</p>
+        </div>
+        <div class="feat-card" data-reveal style="--rd:.15s">
+          <span class="feat-num">No. 02</span>
+          <div class="feat-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/></svg></div>
+          <h3>Filter Acceptance Rate &amp; OA</h3>
+          <p>Saring jurnal berdasarkan minimal tingkat penerimaan, jenis akses (Open Access, Hybrid, Subscription), penerbit, kuartil Scopus, atau peringkat SINTA.</p>
+        </div>
+        <div class="feat-card" data-reveal style="--rd:.25s">
+          <span class="feat-num">No. 03</span>
+          <div class="feat-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 5.7L19.5 10l-5.6 1.3L12 17l-1.9-5.7L4.5 10l5.6-1.3L12 3z"/><path d="M19 15l.9 2.6L22.5 18l-2.6.9L19 21.5l-.9-2.6L15.5 18l2.6-.4L19 15z"/></svg></div>
+          <h3>Rekomendasi Otomatis</h3>
+          <p>Cukup tempel judul &amp; abstrak. Model NLP mengekstrak kata kunci, menghitung similarity terhadap scope jurnal, dan menyajikan kandidat terbaik dalam hitungan detik.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container" data-reveal>
+    <div class="stats-band">
+      <div class="stat"><div class="st-num" data-count="64" data-suffix="+">0</div><div class="st-lbl">Jurnal keperawatan Scopus</div></div>
+      <div class="stat"><div class="st-num" data-count="27">0</div><div class="st-lbl">Jurnal SINTA Terakreditasi</div></div>
+      <div class="stat"><div class="st-num" data-count="12">0</div><div class="st-lbl">Penerbit mayor terkurasi</div></div>
+      <div class="stat"><div class="st-num" data-count="91" data-suffix="+">0</div><div class="st-lbl">Total jurnal dalam database</div></div>
+    </div>
+  </div>
+
+  <div class="section" id="cara-kerja">
+    <div class="container">
+      <div class="sec-head" data-reveal>
+        <span class="eyebrow">Alur Rekomendasi</span>
+        <h2>Dari abstrak menjadi target jurnal dalam 4 langkah</h2>
+      </div>
+      <div class="steps">
+        <div class="step-card" data-reveal style="--rd:.05s"><h4>Tempel Naskah</h4><p>Masukkan judul &amp; abstrak — Bahasa Indonesia atau Inggris. Pilih target database: Scopus atau SINTA.</p></div>
+        <div class="step-card" data-reveal style="--rd:.13s"><h4>Analisis NLP</h4><p>Ekstraksi kata kunci otomatis dari judul dan abstrak untuk memahami topik dan metodologi penelitian Anda.</p></div>
+        <div class="step-card" data-reveal style="--rd:.21s"><h4>Pembobotan Metrik</h4><p>Similarity digabung skor kuartil/SINTA, acceptance rate, akses terbuka, dan prioritas penerbit menjadi skor 0–100.</p></div>
+        <div class="step-card" data-reveal style="--rd:.29s"><h4>Top Rekomendasi</h4><p>Daftar jurnal terurut skor relevansi, siap dibandingkan metriknya dan langsung dituju untuk submit.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESULTS ============ -->
+<section id="view-results" class="view">
+  <div class="container results-page">
+    <div class="results-wrap">
+      <aside>
+        <button class="btn btn-ghost btn-sm mobile-filter-btn" data-action="toggle-mob-filter" style="margin-bottom:14px">⚙ Tampilkan Filter</button>
+        <div class="filter-card" id="filterPanel">
+          <h3>Filter Lanjutan <button data-action="reset-filters">Reset</button></h3>
+          <div id="filterContent">
+            <!-- Dynamic filters -->
+          </div>
+          <p class="flt-note">Filter diterapkan otomatis dan dapat diubah kapan pun tanpa mengulang analisis.</p>
+        </div>
+      </aside>
+      <div>
+        <div class="results-head">
+          <button class="crumb-back" data-action="nav" data-view="home">← Ubah Naskah / Beranda</button>
+          <h2 id="resultsTitle">Rekomendasi Jurnal untuk Naskah Anda</h2>
+          <div class="res-summary" id="resSummary"></div>
+          <div class="kw-wrap" id="kwWrap"></div>
+        </div>
+        <div class="results-grid" id="resultsGrid"></div>
+        <div id="emptyState"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DETAIL ============ -->
+<section id="view-detail" class="view">
+  <div class="container detail-page" id="detailBody"></div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="ft-grid">
+      <div class="ft-brand">
+        <a class="brand" href="#" data-action="nav" data-view="home" style="color:#fff">
+          <svg width="34" height="34" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#0F6FB0"/><path d="M7 24h6l3-8 4 14 3-6h9" stroke="#F2B33D" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="brand-txt"><b>Andaz Journal</b><span>Scopus & SINTA Intelligence</span></span>
+        </a>
+        <p>Dibangun untuk dosen, peneliti, dan mahasiswa doktoral keperawatan Indonesia — memperbanyak publikasi di jurnal Scopus dan SINTA yang tepat sasaran.</p>
+      </div>
+      <div><h5>Navigasi</h5><a href="#" data-action="nav" data-view="home">Beranda</a><a href="#" data-action="scroll-how">Cara Kerja</a></div>
+      <div><h5>Sumber Data</h5><a href="https://www.scopus.com" target="_blank" rel="noopener">Scopus (Elsevier) ↗</a><a href="https://www.scimagojr.com" target="_blank" rel="noopener">SCImago Journal Rank ↗</a><a href="https://sinta.kemdikbud.go.id" target="_blank" rel="noopener">SINTA Kemdikbud ↗</a><a href="https://doaj.org" target="_blank" rel="noopener">DOAJ ↗</a></div>
+      <div><h5>Cakupan Penerbit</h5><a href="#">SAGE · Emerald · T&amp;F</a><a href="#">Elsevier · Springer · Wiley</a><a href="#">Wolters Kluwer · Lippincott</a><a href="#">BMC · SLACK</a></div>
+    </div>
+    <div class="ft-bottom">
+      <span>© 2026 Andaz Journal. Metrik: Scopus &amp; SCImago 2024 — SINTA Kemdikbud — acceptance rate diverifikasi berkala.</span>
+      <span class="mono">v3.0.0 • Scopus 64 + SINTA 27</span>
+    </div>
+  </div>
+</footer>
+
+<!-- LOADING -->
+<div id="loadingOverlay">
+  <div class="ld-card">
+    <div class="ld-logo">
+      <svg class="pulse-ico" width="38" height="38" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#0A2540"/><path d="M7 24h6l3-8 4 14 3-6h9" stroke="#F2B33D" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <b>Menganalisis Naskah…</b>
+    </div>
+    <ul class="ld-steps" id="ldSteps">
+      <li><span class="dot">✓</span><span id="ldS1">Mendeteksi bahasa abstrak…</span></li>
+      <li><span class="dot">✓</span><span>Mengekstrak kata kunci</span></li>
+      <li><span class="dot">✓</span><span>Menghitung similarity terhadap scope jurnal</span></li>
+      <li><span class="dot">✓</span><span id="ldS4">Pembobotan metrik &amp; prioritas penerbit</span></li>
+      <li><span class="dot">✓</span><span>Menyusun daftar rekomendasi</span></li>
+    </ul>
+    <div class="ld-kw" id="ldKw"></div>
+    <div class="ld-bar"><i id="ldBarFill"></i></div>
+    <div class="ld-pct" id="ldPct">0%</div>
+  </div>
+</div>
+
+<div id="toasts"></div>
+
+<script>
+/* ================= DATABASE ================= */
+const PRIORITY_PUBLISHERS = ['Sage', 'Taylor & Francis', 'Lippincott', 'Emerald'];
+
+const SCOPUS_DATA = [
+            // ========== ELSEVIER (13) ==========
+            { id: 1, title: "International Journal of Nursing Studies", publisher: "Elsevier", quartile: "Q1", sjr: 1.82,
+                h_index: 132, acceptance_rate: 18, open_access_type: "Hybrid", volumes_per_year: 1,
+                total_issues_per_year: 12, avg_articles_per_issue: 15,
+                scope_description: "Publishes original research and reviews on nursing, midwifery and health care.",
+                journal_url: "https://www.journals.elsevier.com/international-journal-of-nursing-studies",
+                submission_url: "https://www.editorialmanager.com/ijns" },
+            { id: 2, title: "Nurse Education Today", publisher: "Elsevier", quartile: "Q1", sjr: 1.21, h_index: 98,
+                acceptance_rate: 25, open_access_type: "Hybrid", volumes_per_year: 1, total_issues_per_year: 10,
+                avg_articles_per_issue: 20, scope_description: "International journal for nurse education.",
+                journal_url: "https://www.journals.elsevier.com/nurse-education-today",
+                submission_url: "https://www.editorialmanager.com/net" },
+            { id: 3, title: "Nursing Outlook", publisher: "Elsevier", quartile: "Q1", sjr: 0.79, h_index: 70,
+                acceptance_rate: 23, open_access_type: "Hybrid", volumes_per_year: 1, total_issues_per_year: 6,
+                avg_articles_per_issue: 18, scope_description: "Addresses nursing policy, education, and practice.",
+                journal_url: "https://www.journals.elsevier.com/nursing-outlook",
+                submission_url: "https://www.editorialmanager.com/ynso" },
+            { id: 4, title: "Journal of Professional Nursing", publisher: "Elsevier", quartile: "Q1", sjr: 0.73,
+                h_index: 65, acceptance_rate: 30, open_access_type: "Hybrid", volumes_per_year: 1,
+                total_issues_per_year: 6, avg_articles_per_issue: 16,
+                scope_description: "Focuses on nursing education, practice, and leadership.",
+                journal_url: "https://www.journals.elsevier.com/journal-of-professional-nursing",
+                submission_url: "https://www.editorialmanager.com/jpna" },
+            { id: 5, title: "Applied Nursing Research", publisher: "Elsevier", quartile: "Q2", sjr: 0.52, h_index: 55,
+                acceptance_rate: 40, open_access_type: "Hybrid", volumes_per_year: 1, total_issues_per_year: 4,
+                avg_articles_per_issue: 14, scope_description: "Translates nursing research into practice.",
+                journal_url: "https://www.journals.elsevier.com/applied-nursing-research",
+                submission_url: "https://www.editorialmanager.com/apnr" },
+            { id: 6, title: "Archives of Psychiatric Nursing", publisher: "Elsevier", quartile: "Q2", sjr: 0.48,
+                h_index: 50, acceptance_rate: 42, open_access_type: "Hybrid", volumes_per_year: 1,
+                total_issues_per_year: 6, avg_articles_per_issue: 12,
+                scope_description: "Covers psychiatric mental health nursing.",
+                journal_url: "https://www.journals.elsevier.com/archives-of-psychiatric-nursing",
+                submission_url: "https://www.editorialmanager.com/apnu" },
+            { id: 7, title: "Journal of Pediatric Nursing", publisher: "Elsevier", quartile: "Q2", sjr: 0.61, h_index: 58,
+                acceptance_rate: 35, open_access_type: "Hybrid", volumes_per_year: 1, total_issues_per_year: 6,
+                avg_articles_per_issue: 15, scope_description: "Dedicated to pediatric nursing practice and research.",
+                journal_url: "https://www.journals.elsevier.com/journal-of-pediatric-nursing",
+                submission_url: "https://www.editorialmanager.com/jpna" },
+            { id: 8, title: "Journal of Emergency Nursing", publisher: "Elsevier", quartile: "Q2", sjr: 0.44, h_index: 45,
+                acceptance_rate: 45, open_access_type: "Hybrid", volumes_per_year: 1, total_issues_per_year: 6,
+                avg_articles_per_issue: 14, scope_description: "Official journal of the Emergency Nurses Association.",
+                journal_url: "https://www.journals.elsevier.com/journal-of-emergency-nursing",
+                submission_url: "https://www.editorialmanager.com/jen" },
+            { id: 9, title: "Journal of Radiology Nursing", publisher: "Elsevier", quartile: "Q3", sjr: 0.29, h_index: 30,
+                acceptance_rate: 59, open_access_type: "Subscription", volumes_per_year: 1, total_issues_per_year: 4,
+                avg_articles_per_issue: 10, scope_description: "Radiology and imaging nursing.",
+                journal_url: "https://www.journals.elsevier.com/journal-of-radiology-nursing",
+                submission_url: "https://www.editorialmanager.com/jradnu" },
+            { id: 10, title: "Nursing Clinics of North America", publisher: "Elsevier", quartile: "Q3", sjr: 0.30,
+                h_index: 31, acceptance_rate: 56, open_access_type: "Subscription", volumes_per_year: 1,
+                total_issues_per_year: 4, avg_articles_per_issue: 12,
+                scope_description: "Clinical reviews in nursing.",
+                journal_url: "https://www.journals.elsevier.com/nursing-clinics-of-north-america",
+                submission_url: "https://www.editorialmanager.com/ycnur" },
+            { id: 11, title: "Journal of Vascular Nursing", publisher: "Elsevier", quartile: "Q3", sjr: 0.31,
+                h_index: 28, acceptance_rate: 55, open_access_type: "Subscription", volumes_per_year: 1,
+                total_issues_per_year: 4, avg_articles_per_issue: 8,
+                scope_description: "Vascular and endovascular nursing.",
+                journal_url: "https://www.journals.elsevier.com/journal-of-vascular-nursing",
+                submission_url: "https://www.editorialmanager.com/jvn" },
+            { id: 12, title: "Journal of PeriAnesthesia Nursing", publisher: "Elsevier", quartile: "Q3", sjr: 0.33,
+                h_index: 34, acceptance_rate: 50, open_access_type: "Subscription", volumes_per_year: 1,
+                total_issues_per_year: 6, avg_articles_per_issue: 10,
+                scope_description: "Perioperative and perianesthesia nursing.",
+                journal_url: "https://www.journals.elsevier.com/journal-of-perianesthesia-nursing",
+                submission_url: "https://www.editorialmanager.com/jopan" },
+            { id: 13, title: "Nurse Leader", publisher: "Elsevier", quartile: "Q3", sjr: 0.26, h_index: 22,
+                acceptance_rate: 62, open_access_type: "Subscription", volumes_per_year: 1, total_issues_per_year: 6,
+                avg_articles_per_issue: 8, scope_description: "Leadership in nursing administration.",
+                journal_url: "https://www.journals.elsevier.com/nurse-leader",
+                submission_url: "https://www.editorialmanager.com/nl" },
+
+            // ========== WILEY (11) ==========
+            { id: 14, title: "Journal of Advanced Nursing", publisher: "Wiley", quartile: "Q1", sjr: 1.03, h_index: 149,
+                acceptance_rate: 21, open_access_type: "Subscription", volumes_per_year: 1, total_issues_per_year: 12,
+                avg_articles_per_issue: 25,
+                scope_description: "Publishes research on all aspects of nursing.",
+                journal_url: "https://onlinelibrary.wiley.com/journal/13652648",
+                submission_url: "https://mc.manuscriptcentral.com/jan" },
+            { id: 15, title: "Journal of Clinical Nursing", publisher: "Wiley", quartile: "Q1", sjr: 0.98, h_index: 110,
+                acceptance_rate: 22, open_access_type: "Hybrid", volumes_per_year: 1, total_issues_per_year: 12,
+                avg_articles_per_issue: 22, scope_description: "Covers all aspects of clinical nursing research.",
+                journal_url: "https://onlinelibrary.wiley.com/journal/13652702",
+                submission_url: "https://mc.manuscriptcentral.com/jcn" },
+            { id: 16, title: "Worldviews on Evidence-Based Nursing", publisher: "Wiley", quartile: "Q1", sjr: 0.87,
+                h_index: 62, acceptance_rate: 24, open_access_type: "Hybrid", volumes_per_year: 1,
+                total_issues_per_year: 6, avg_articles_per_issue: 16,
+                scope_description: "Focuses on evidence-based practice in nursing.",
+                journal_url: "https://onlinelibrary.wiley.com/journal/17416787",
+                submission_url: "https://mc.manuscriptcentral.com/wvn" },
+            { id: 17, title: "Journal of Nursing Scholarship", publisher: "Wiley", quartile: "Q1", sjr: 0.95, h_index: 87,
+                acceptance_rate: 19, open_access_type: "Hybrid", volumes_per_year: 1, total_issues_per_year: 6,
+                avg_articles_per_issue: 18, scope_description: "Official journal of Sigma Theta Tau International.",
+                journal_url: "https://onlinelibrary.wiley.com/journal/15475069",
+                submission_url: "https://mc.manuscriptcentral.com/jnu" },
+            { id: 18, title: "Journal of Nursing Management", publisher: "Wiley", quartile: "Q1", sjr: 0.82, h_index: 75,
+                acceptance_rate: 26, open_access_type: "Hybrid", volumes_per_year: 1, total_issues_per_year: 8,
+                avg_articles_per_issue: 14, scope_description: "Addresses nursing leadership and management.",
+                journal_url: "https://onlinelibrary.wiley.com/journal/13652834",
+                submission_url: "https://mc.manuscriptcentral.com/jonm" },
+            { id: 19, title: "Nursing Philosophy", publisher: "Wiley", quartile: "Q2", sjr: 0.42, h_index: 40,
+                acceptance_rate: 50, open_access_type: "Hybrid", volumes_per_year: 1, total_issues_per_year: 4,
+                avg_articles_per_issue: 10, scope_description: "Explores philosophical aspects of nursing.",
+                journal_url: "https://onlinelibrary.wiley.com/journal/1466769x",
+                submission_url: "https://mc.manuscriptcentral.com/nup" },
+            { id: 20, title: "Nursing Inquiry", publisher: "Wiley", quartile: "Q2", sjr: 0.45, h_index: 48,
+                acceptance_rate: 48, open_access_type: "Hybrid", volumes_per_year: 1, total_issues_per_year: 4,
+                avg_articles_per_issue: 11, scope_description: "Critical and poststructural perspectives in nursing.",
+                journal_url: "https://onlinelibrary.wiley.com/journal/14401800",
+                submission_url: "https://mc.manuscriptcentral.com/nin" },
+            { id: 21, title: "Journal of the American Association of Nurse Practitioners", publisher: "Wiley",
+                quartile: "Q3", sjr: 0.34, h_index: 36, acceptance_rate: 53, open_access_type: "Hybrid",
+                volumes_per_year: 1, total_issues_per_year: 12, avg_articles_per_issue: 12,
+                scope_description: "Nurse practitioner practice and research.",
+                journal_url: "https://onlinelibrary.wiley.com/journal/17458049",
+                submission_url: "https://mc.manuscriptcentral.com/jaanp" },
+            { id: 22, title: "Journal of Renal Care", publisher: "Wiley", quartile: "Q3", sjr: 0.30, h_index: 25,
+                acceptance_rate: 58, open_access_type: "Hybrid", volumes_per_year: 1, total_issues_per_year: 4,
+                avg_articles_per_issue: 10, scope_description: "Nephrology and renal nursing.",
+                journal_url: "https://onlinelibrary.wiley.com/journal/17556686",
+                submission_url: "https://mc.manuscriptcentral.com/jrc" },
+            { id: 23, title: "International Journal of Older People Nursing", publisher: "Wiley", quartile: "Q3",
+                sjr: 0.28, h_index: 26, acceptance_rate: 60, open_access_type: "Hybrid", volumes_per_year: 1,
+                total_issues_per_year: 4, avg_articles_per_issue: 10,
+                scope_description: "Gerontological nursing and care.",
+                journal_url: "https://onlinelibrary.wiley.com/journal/17483743",
+                submission_url: "https://mc.manuscriptcentral.com/opn" },
+            { id: 24, title: "Journal of Psychiatric and Mental Health Nursing", publisher: "Wiley", quartile: "Q2",
+                sjr: 0.55, h_index: 52, acceptance_rate: 38, open_access_type: "Hybrid", volumes_per_year: 1,
+                total_issues_per_year: 6, avg_articles_per_issue: 14,
+                scope_description: "Psychiatric and mental health nursing.",
+                journal_url: "https://onlinelibrary.wiley.com/journal/13652850",
+                submission_url: "https://mc.manuscriptcentral.com/jpm" },
+
+            // ========== SAGE (13) ========== (PRIORITAS)
+            { id: 25, title: "Journal of Family Nursing", publisher: "Sage", quartile: "Q1", sjr: 0.88, h_index: 58,
+                acceptance_rate: 22, open_access_type: "Subscription", volumes_per_year: 1, total_issues_per_year: 4,
+                avg_articles_per_issue: 12, scope_description: "Focuses on family nursing research and practice.",
+                journal_url: "https://journals.sagepub.com/home/jfn",
+                submission_url: "https://mc.manuscriptcentral.com/jfn" },
+            { id: 26, title: "Journal of Transcultural Nursing", publisher: "Sage", quartile: "Q2", sjr: 0.56, h_index: 52,
+                acceptance_rate: 36, open_access_type: "Subscription", volumes_per_year: 1, total_issues_per_year: 6,
+                avg_articles_per_issue: 13, scope_description: "Covers cultural competence in nursing.",
+                journal_url: "https://journals.sagepub.com/home/tcn",
+                submission_url: "https://mc.manuscriptcentral.com/tcn" },
+            { id: 27, title: "Clinical Nursing Research", publisher: "Sage", quartile: "Q2", sjr: 0.51, h_index: 49,
+                acceptance_rate: 39, open_access_type: "Subscription", volumes_per_year: 1, total_issues_per_year: 8,
+                avg_articles_per_issue: 14, scope_description: "Translates research into clinical practice.",
+                journal_url: "https://journals.sagepub.com/home/cnr",
+                submission_url: "https://mc.manuscriptcentral.com/cnr" },
+            { id: 28, title: "Western Journal of Nursing Research", publisher: "Sage", quartile: "Q2", sjr: 0.47,
+                h_index: 46, acceptance_rate: 43, open_access_type: "Subscription", volumes_per_year: 1,
+                total_issues_per_year: 10, avg_articles_per_issue: 14,
+                scope_description: "Wide range of nursing research topics.",
+                journal_url: "https://journals.sagepub.com/home/wjn",
+                submission_url: "https://mc.manuscriptcentral.com/wjnr" },
+            { id: 29, title: "Journal of the American Psychiatric Nurses Association", publisher: "Sage", quartile: "Q2",
+                sjr: 0.46, h_index: 42, acceptance_rate: 44, open_access_type: "Subscription", volumes_per_year: 1,
+                total_issues_per_year: 6, avg_articles_per_issue: 12,
+                scope_description: "Psychiatric mental health nursing.",
+                journal_url: "https://journals.sagepub.com/home/apn",
+                submission_url: "https://mc.manuscriptcentral.com/apna" },
+            { id: 30, title: "Journal of Nursing Care Quality", publisher: "Sage", quartile: "Q2", sjr: 0.58,
+                h_index: 47, acceptance_rate: 34, open_access_type: "Subscription", volumes_per_year: 1,
+                total_issues_per_year: 4, avg_articles_per_issue: 10,
+                scope_description: "Quality improvement in nursing practice.",
+                journal_url: "https://journals.sagepub.com/home/ncq",
+                submission_url: "https://mc.manuscriptcentral.com/jncq" },
+            { id: 31, title: "Journal of Hospice & Palliative Nursing", publisher: "Sage", quartile: "Q3", sjr: 0.41,
+                h_index: 35, acceptance_rate: 48, open_access_type: "Subscription", volumes_per_year: 1,
+                total_issues_per_year: 6, avg_articles_per_issue: 10,
+                scope_description: "Hospice and palliative care nursing.",
+                journal_url: "https://journals.sagepub.com/home/jhn",
+                submission_url: "https://mc.manuscriptcentral.com/jhpn" },
+            { id: 32, title: "Journal of Pediatric Oncology Nursing", publisher: "Sage", quartile: "Q2", sjr: 0.54,
+                h_index: 40, acceptance_rate: 37, open_access_type: "Subscription", volumes_per_year: 1,
+                total_issues_per_year: 6, avg_articles_per_issue: 10,
+                scope_description: "Pediatric oncology nursing.",
+                journal_url: "https://journals.sagepub.com/home/jpo",
+                submission_url: "https://mc.manuscriptcentral.com/jpon" },
+            { id: 33, title: "Nursing Science Quarterly", publisher: "Sage", quartile: "Q2", sjr: 0.43, h_index: 38,
+                acceptance_rate: 46, open_access_type: "Subscription", volumes_per_year: 1, total_issues_per_year: 4,
+                avg_articles_per_issue: 10, scope_description: "Nursing theory and philosophy.",
+                journal_url: "https://journals.sagepub.com/home/nsq",
+                submission_url: "https://mc.manuscriptcentral.com/nsq" },
+            { id: 34, title: "Journal of the Association of Nurses in AIDS Care", publisher: "Sage", quartile: "Q3",
+                sjr: 0.33, h_index: 30, acceptance_rate: 55, open_access_type: "Subscription", volumes_per_year: 1,
+                total_issues_per_year: 6, avg_articles_per_issue: 10,
+                scope_description: "HIV/AIDS nursing care.",
+                journal_url: "https://journals.sagepub.com/home/jan",
+                submission_url: "https://mc.manuscriptcentral.com/janac" },
+            { id: 35, title: "Journal of School Nursing", publisher: "Sage", quartile: "Q3", sjr: 0.35, h_index: 30,
+                acceptance_rate: 52, open_access_type: "Subscription", volumes_per_year: 1, total_issues_per_year: 6,
+                avg_articles_per_issue: 10, scope_description: "School nursing practice.",
+                journal_url: "https://journals.sagepub.com/home/jsn",
+                submission_url: "https://mc.manuscriptcentral.com/jsn" },
+            { id: 36, title: "Policy, Politics, & Nursing Practice", publisher: "Sage", quartile: "Q3", sjr: 0.32,
+                h_index: 28, acceptance_rate: 58, open_access_type: "Subscription", volumes_per_year: 1,
+                total_issues_per_year: 4, avg_articles_per_issue: 10,
+                scope_description: "Nursing policy and politics.",
+                journal_url: "https://journals.sagepub.com/home/ppn",
+                submission_url: "https://mc.manuscriptcentral.com/ppnp" },
+            { id: 37, title: "Creative Nursing", publisher: "Sage", quartile: "Q4", sjr: 0.15, h_index: 10,
+                acceptance_rate: 75, open_access_type: "Subscription", volumes_per_year: 1, total_issues_per_year: 4,
+                avg_articles_per_issue: 8, scope_description: "Innovative nursing practice and education.",
+                journal_url: "https://journals.sagepub.com/home/crn",
+                submission_url: "https://mc.manuscriptcentral.com/crn" },
+
+            // ========== WOLTERS KLUWER (Lippincott) (13) ========== (PRIORITAS)
+            { id: 38, title: "Nursing Research", publisher: "Lippincott", quartile: "Q1", sjr: 1.12, h_index: 100,
+                acceptance_rate: 20, open_access_type: "Subscription", volumes_per_year: 1, total_issues_per_year: 6,
+                avg_articles_per_issue: 12, scope_description: "Original research in nursing and health care.",
+                journal_url: "https://journals.lww.com/nursingresearchonline",
+                submission_url: "https://www.editorialmanager.com/nres" },
+            { id: 39, title: "Nurse Educator", publisher: "Lippincott", quartile: "Q1", sjr: 0.68, h_index: 60,
+                acceptance_rate: 32, open_access_type: "Subscription", volumes_per_year: 1, total_issues_per_year: 6,
+                avg_articles_per_issue: 14, scope_description: "Nursing education practice and innovation.",
+                journal_url: "https://journals.lww.com/nurseeducatoronline",
+                submission_url: "https://www.editorialmanager.com/ne" },
+            { id: 40, title: "Journal of Gerontological Nursing", publisher: "Lippincott", quartile: "Q2", sjr: 0.55,
+                h_index: 53, acceptance_rate: 38, open_access_type: "Subscription", volumes_per_year: 1,
+                total_issues_per_year: 12, avg_articles_per_issue: 8,
+                scope_description: "Gerontological nursing practice and research.",
+                journal_url: "https://journals.lww.com/jgnonline",
+                submission_url: "https://www.editorialmanager.com/jgn" },
+            { id: 41, title: "Journal of Nursing Education", publisher: "Lippincott", quartile: "Q2", sjr: 0.49, h_index: 47,
+                acceptance_rate: 41, open_access_type: "Subscription", volumes_per_year: 1, total_issues_per_year: 12,
+                avg_articles_per_issue: 10, scope_description: "Research and innovation in nursing education.",
+                journal_url: "https://journals.lww.com/jneonline",
+                submission_url: "https://www.editorialmanager.com/jne" },
+            { id: 42, title: "Journal of Continuing Education in Nursing", publisher: "Lippincott", quartile: "Q3", sjr: 0.38,
+                h_index: 38, acceptance_rate: 52, open_access_type: "Subscription", volumes_per_year: 1,
+                total_issues_per_year: 12, avg_articles_per_issue: 8,
+                scope_description: "Continuing education for nurses.",
+                journal_url: "https://journals.lww.com/jcenonline",
+                submission_url: "https://www.editorialmanager.com/jcen" },
+            { id: 43, title: "Journal of Perinatal & Neonatal Nursing", publisher: "Lippincott", quartile: "Q3", sjr: 0.33,
+                h_index: 35, acceptance_rate: 58, open_access_type: "Subscription", volumes_per_year: 1,
+                total_issues_per_year: 4, avg_articles_per_issue: 10,
+                scope_description: "Perinatal and neonatal nursing.",
+                journal_url: "https://journals.lww.com/jpnnonline",
+                submission_url: "https://www.editorialmanager.com/jpnn" },
+            { id: 44, title: "Home Healthcare Now", publisher: "Lippincott", quartile: "Q3", sjr: 0.28, h_index: 28,
+                acceptance_rate: 62, open_access_type: "Subscription", volumes_per_year: 1, total_issues_per_year: 10,
+                avg_articles_per_issue: 8, scope_description: "Home health care nursing.",
+                journal_url: "https://journals.lww.com/homehealthcarenurseonline",
+                submission_url: "https://www.editorialmanager.com/hhn" },
+            { id: 45, title: "Nursing", publisher: "Lippincott", quartile: "Q3", sjr: 0.25, h_index: 25,
+                acceptance_rate: 65, open_access_type: "Subscription", volumes_per_year: 1, total_issues_per_year: 12,
+                avg_articles_per_issue: 12, scope_description: "General nursing practice journal.",
+                journal_url: "https://journals.lww.com/nursing",
+                submission_url: "https://www.editorialmanager.com/nursing" },
+            { id: 46, title: "AJN: American Journal of Nursing", publisher: "Lippincott", quartile: "Q3", sjr: 0.31,
+                h_index: 32, acceptance_rate: 60, open_access_type: "Subscription", volumes_per_year: 1,
+                total_issues_per_year: 12, avg_articles_per_issue: 14,
+                scope_description: "General nursing practice and policy.",
+                journal_url: "https://journals.lww.com/ajnonline",
+                submission_url: "https://www.editorialmanager.com/ajn" },
+            { id: 47, title: "Journal of Infusion Nursing", publisher: "Lippincott", quartile: "Q3", sjr: 0.27, h_index: 27,
+                acceptance_rate: 63, open_access_type: "Subscription", volumes_per_year: 1, total_issues_per_year: 6,
+                avg_articles_per_issue: 10, scope_description: "Infusion therapy nursing.",
+                journal_url: "https://journals.lww.com/journalofinfusionnursing",
+                submission_url: "https://www.editorialmanager.com/jinf" },
+            { id: 48, title: "Nursing Management", publisher: "Lippincott", quartile: "Q3", sjr: 0.23, h_index: 22,
+                acceptance_rate: 68, open_access_type: "Subscription", volumes_per_year: 1, total_issues_per_year: 12,
+                avg_articles_per_issue: 8, scope_description: "Nursing leadership and management.",
+                journal_url: "https://journals.lww.com/nursingmanagement",
+                submission_url: "https://www.editorialmanager.com/nmg" },
+            { id: 49, title: "Advances in Neonatal Care", publisher: "Lippincott", quartile: "Q4", sjr: 0.20, h_index: 18,
+                acceptance_rate: 70, open_access_type: "Subscription", volumes_per_year: 1, total_issues_per_year: 6,
+                avg_articles_per_issue: 8, scope_description: "Neonatal nursing research.",
+                journal_url: "https://journals.lww.com/advancesinneonatalcare",
+                submission_url: "https://www.editorialmanager.com/anc" },
+            { id: 50, title: "MCN: The American Journal of Maternal/Child Nursing", publisher: "Lippincott", quartile: "Q4",
+                sjr: 0.19, h_index: 17, acceptance_rate: 71, open_access_type: "Subscription", volumes_per_year: 1,
+                total_issues_per_year: 6, avg_articles_per_issue: 8,
+                scope_description: "Maternal and child health nursing.",
+                journal_url: "https://journals.lww.com/mcnjournal",
+                submission_url: "https://www.editorialmanager.com/mcn" },
+
+            // ========== TAYLOR & FRANCIS (6) ========== (PRIORITAS)
+            { id: 51, title: "Issues in Mental Health Nursing", publisher: "Taylor & Francis", quartile: "Q2", sjr: 0.53,
+                h_index: 54, acceptance_rate: 37, open_access_type: "Hybrid", volumes_per_year: 1,
+                total_issues_per_year: 12, avg_articles_per_issue: 10,
+                scope_description: "Psychiatric and mental health nursing.",
+                journal_url: "https://www.tandfonline.com/toc/imhn20/current",
+                submission_url: "https://mc.manuscriptcentral.com/imhn" },
+            { id: 52, title: "Contemporary Nurse", publisher: "Taylor & Francis", quartile: "Q2", sjr: 0.48,
+                h_index: 35, acceptance_rate: 45, open_access_type: "Hybrid", volumes_per_year: 1,
+                total_issues_per_year: 3, avg_articles_per_issue: 12,
+                scope_description: "Nursing and midwifery in the Asia-Pacific region.",
+                journal_url: "https://www.tandfonline.com/toc/rcnj20",
+                submission_url: "https://mc.manuscriptcentral.com/cnur" },
+            { id: 53, title: "Nordic Journal of Nursing Research", publisher: "Taylor & Francis", quartile: "Q3",
+                sjr: 0.29, h_index: 22, acceptance_rate: 62, open_access_type: "Hybrid", volumes_per_year: 1,
+                total_issues_per_year: 4, avg_articles_per_issue: 10,
+                scope_description: "Nursing research in the Nordic countries.",
+                journal_url: "https://www.tandfonline.com/toc/jnsr20",
+                submission_url: "https://mc.manuscriptcentral.com/njnr" },
+            { id: 54, title: "Journal of Research in Nursing", publisher: "Taylor & Francis", quartile: "Q2", sjr: 0.50,
+                h_index: 30, acceptance_rate: 42, open_access_type: "Hybrid", volumes_per_year: 1,
+                total_issues_per_year: 6, avg_articles_per_issue: 12,
+                scope_description: "Research across all nursing fields.",
+                journal_url: "https://www.tandfonline.com/toc/rjrn20",
+                submission_url: "https://mc.manuscriptcentral.com/jrn" },
+            { id: 55, title: "International Journal of Palliative Nursing", publisher: "Taylor & Francis", quartile: "Q3",
+                sjr: 0.31, h_index: 28, acceptance_rate: 58, open_access_type: "Hybrid", volumes_per_year: 1,
+                total_issues_per_year: 10, avg_articles_per_issue: 8,
+                scope_description: "Palliative and end-of-life nursing.",
+                journal_url: "https://www.tandfonline.com/toc/ijpn20",
+                submission_url: "https://mc.manuscriptcentral.com/ijpn" },
+            { id: 56, title: "Journal of Mental Health", publisher: "Taylor & Francis", quartile: "Q2", sjr: 0.62,
+                h_index: 55, acceptance_rate: 35, open_access_type: "Hybrid", volumes_per_year: 1,
+                total_issues_per_year: 6, avg_articles_per_issue: 14,
+                scope_description: "Mental health research and practice, including nursing.",
+                journal_url: "https://www.tandfonline.com/toc/ijmh20",
+                submission_url: "https://mc.manuscriptcentral.com/jmh" },
+
+            // ========== EMERALD (6) ========== (PRIORITAS)
+            { id: 57, title: "Journal of Health Organization and Management", publisher: "Emerald", quartile: "Q2",
+                sjr: 0.50, h_index: 50, acceptance_rate: 40, open_access_type: "Hybrid", volumes_per_year: 1,
+                total_issues_per_year: 6, avg_articles_per_issue: 12,
+                scope_description: "Health care management and organization.",
+                journal_url: "https://www.emerald.com/insight/publication/issn/1477-7266",
+                submission_url: "https://mc.manuscriptcentral.com/jhom" },
+            { id: 58, title: "Leadership in Health Services", publisher: "Emerald", quartile: "Q3", sjr: 0.36, h_index: 32,
+                acceptance_rate: 54, open_access_type: "Hybrid", volumes_per_year: 1, total_issues_per_year: 4,
+                avg_articles_per_issue: 10, scope_description: "Health care leadership.",
+                journal_url: "https://www.emerald.com/insight/publication/issn/1751-1879",
+                submission_url: "https://mc.manuscriptcentral.com/lhs" },
+            { id: 59, title: "International Journal of Health Care Quality Assurance", publisher: "Emerald", quartile: "Q3",
+                sjr: 0.32, h_index: 30, acceptance_rate: 56, open_access_type: "Hybrid", volumes_per_year: 1,
+                total_issues_per_year: 8, avg_articles_per_issue: 10,
+                scope_description: "Quality assurance in health care.",
+                journal_url: "https://www.emerald.com/insight/publication/issn/0952-6862",
+                submission_url: "https://mc.manuscriptcentral.com/ijhcqa" },
+            { id: 60, title: "Journal of Integrated Care", publisher: "Emerald", quartile: "Q3", sjr: 0.30, h_index: 25,
+                acceptance_rate: 60, open_access_type: "Hybrid", volumes_per_year: 1, total_issues_per_year: 6,
+                avg_articles_per_issue: 8, scope_description: "Integrated health and social care.",
+                journal_url: "https://www.emerald.com/insight/publication/issn/1476-9018",
+                submission_url: "https://mc.manuscriptcentral.com/jic" },
+            { id: 61, title: "Quality in Ageing and Older Adults", publisher: "Emerald", quartile: "Q3", sjr: 0.27,
+                h_index: 22, acceptance_rate: 64, open_access_type: "Hybrid", volumes_per_year: 1,
+                total_issues_per_year: 4, avg_articles_per_issue: 8,
+                scope_description: "Aging and older adult care.",
+                journal_url: "https://www.emerald.com/insight/publication/issn/1471-7794",
+                submission_url: "https://mc.manuscriptcentral.com/qaoa" },
+            { id: 62, title: "Working with Older People", publisher: "Emerald", quartile: "Q4", sjr: 0.18, h_index: 15,
+                acceptance_rate: 72, open_access_type: "Hybrid", volumes_per_year: 1, total_issues_per_year: 4,
+                avg_articles_per_issue: 8, scope_description: "Care and support for older people.",
+                journal_url: "https://www.emerald.com/insight/publication/issn/1366-3666",
+                submission_url: "https://mc.manuscriptcentral.com/wwop" },
+
+            // ========== SPRINGER (2) ==========
+            { id: 63, title: "BMC Nursing", publisher: "Springer", quartile: "Q1", sjr: 0.91, h_index: 60,
+                acceptance_rate: 29, open_access_type: "Open Access", volumes_per_year: 1, total_issues_per_year: 1,
+                avg_articles_per_issue: 120, scope_description: "Open access nursing research across all topics.",
+                journal_url: "https://bmcnurs.biomedcentral.com",
+                submission_url: "https://www.editorialmanager.com/bmcn" },
+            { id: 64, title: "Journal of Nursing and Healthcare", publisher: "Springer", quartile: "Q4", sjr: 0.14,
+                h_index: 10, acceptance_rate: 79, open_access_type: "Open Access", volumes_per_year: 1,
+                total_issues_per_year: 1, avg_articles_per_issue: 40,
+                scope_description: "Open access nursing and healthcare.",
+                journal_url: "https://jnh.springeropen.com",
+                submission_url: "https://www.editorialmanager.com/jnh" }
+        ];
+const SINTA_DATA = [
+            { id: 101, title: "Jurnal Keperawatan Indonesia", publisher: "FIK UI", rank: "S1", accreditation: "A",
+                acceptance_rate: 25, open_access_type: "Open Access", scope_description: "Publikasi hasil penelitian keperawatan dan ilmu kesehatan terkait.",
+                journal_url: "https://jki.ui.ac.id", submission_url: "https://jki.ui.ac.id/index.php/jki/about/submissions" },
+            { id: 102, title: "Jurnal Ners", publisher: "Universitas Airlangga", rank: "S1", accreditation: "A",
+                acceptance_rate: 28, open_access_type: "Open Access", scope_description: "Keperawatan klinis, komunitas, dan pendidikan keperawatan.",
+                journal_url: "https://e-journal.unair.ac.id/JNERS", submission_url: "https://e-journal.unair.ac.id/JNERS/about/submissions" },
+            { id: 103, title: "Jurnal Keperawatan Padjadjaran", publisher: "Unpad", rank: "S2", accreditation: "A",
+                acceptance_rate: 30, open_access_type: "Open Access", scope_description: "Keperawatan medikal bedah, maternitas, anak, dan jiwa.",
+                journal_url: "https://jkp.fkep.unpad.ac.id", submission_url: "https://jkp.fkep.unpad.ac.id/index.php/jkp/about/submissions" },
+            { id: 104, title: "Jurnal Keperawatan Soedirman", publisher: "Unsoed", rank: "S2", accreditation: "B",
+                acceptance_rate: 35, open_access_type: "Open Access", scope_description: "Keperawatan dan kesehatan masyarakat.",
+                journal_url: "https://jks.fikes.unsoed.ac.id", submission_url: "https://jks.fikes.unsoed.ac.id/index.php/jks/about/submissions" },
+            { id: 105, title: "Jurnal Ilmu Keperawatan", publisher: "UB", rank: "S2", accreditation: "A",
+                acceptance_rate: 32, open_access_type: "Open Access", scope_description: "Keperawatan berbasis bukti dan inovasi.",
+                journal_url: "https://jik.ub.ac.id", submission_url: "https://jik.ub.ac.id/index.php/jik/about/submissions" },
+            { id: 106, title: "Journal of Nursing Practice", publisher: "STIKES Hang Tuah", rank: "S2", accreditation: "B",
+                acceptance_rate: 38, open_access_type: "Open Access", scope_description: "Praktik keperawatan dan asuhan klinis.",
+                journal_url: "https://journal.stikeshangtuah-sby.ac.id", submission_url: "https://journal.stikeshangtuah-sby.ac.id/index.php/JNP/about/submissions" },
+            { id: 107, title: "Jurnal Keperawatan Muhammadiyah", publisher: "UMJ", rank: "S2", accreditation: "B",
+                acceptance_rate: 40, open_access_type: "Open Access", scope_description: "Keperawatan dan kesehatan Islami.",
+                journal_url: "https://jurnal.umj.ac.id/index.php/jkm", submission_url: "https://jurnal.umj.ac.id/index.php/jkm/about/submissions" },
+            { id: 108, title: "Jurnal Kesehatan", publisher: "Poltekkes Kemenkes", rank: "S2", accreditation: "B",
+                acceptance_rate: 42, open_access_type: "Open Access", scope_description: "Kesehatan dan keperawatan berbasis komunitas.",
+                journal_url: "https://ejurnal.poltekkes-tjk.ac.id", submission_url: "https://ejurnal.poltekkes-tjk.ac.id/index.php/JK/about/submissions" },
+            { id: 109, title: "Jurnal Endurance", publisher: "Uni Riau", rank: "S3", accreditation: "B",
+                acceptance_rate: 45, open_access_type: "Open Access", scope_description: "Keperawatan darurat dan bencana.",
+                journal_url: "https://ejournal.unri.ac.id/index.php/JE", submission_url: "https://ejournal.unri.ac.id/index.php/JE/about/submissions" },
+            { id: 110, title: "Jurnal Keperawatan Bina Sehat", publisher: "Poltekkes Malang", rank: "S3", accreditation: "C",
+                acceptance_rate: 48, open_access_type: "Open Access", scope_description: "Keperawatan dan kesehatan reproduksi.",
+                journal_url: "https://jurnal.poltekkes-malang.ac.id", submission_url: "https://jurnal.poltekkes-malang.ac.id/index.php/jkbs/about/submissions" },
+            { id: 111, title: "Jurnal Keperawatan Suaka Insan", publisher: "STIKES Suaka Insan", rank: "S3", accreditation: "C",
+                acceptance_rate: 50, open_access_type: "Open Access", scope_description: "Keperawatan dan asuhan pasien.",
+                journal_url: "https://jurnal.stikes-suakainsan.ac.id", submission_url: "https://jurnal.stikes-suakainsan.ac.id/index.php/jksi/about/submissions" },
+            { id: 112, title: "Jurnal Akademika Baiturrahim", publisher: "STIKES Baiturrahim", rank: "S3", accreditation: "C",
+                acceptance_rate: 52, open_access_type: "Open Access", scope_description: "Keperawatan dan ilmu kesehatan.",
+                journal_url: "https://jurnal.stikes-baiturrahim.ac.id", submission_url: "https://jurnal.stikes-baiturrahim.ac.id/index.php/jab/about/submissions" },
+            { id: 113, title: "Jurnal Kesehatan Medika", publisher: "Poltekkes Denpasar", rank: "S3", accreditation: "B",
+                acceptance_rate: 47, open_access_type: "Open Access", scope_description: "Kesehatan dan keperawatan tropis.",
+                journal_url: "https://ejournal.poltekkes-denpasar.ac.id", submission_url: "https://ejournal.poltekkes-denpasar.ac.id/index.php/JKM/about/submissions" },
+            { id: 114, title: "Jurnal Ilmiah Keperawatan", publisher: "STIKES Cendekia", rank: "S3", accreditation: "C",
+                acceptance_rate: 55, open_access_type: "Open Access", scope_description: "Keperawatan dan terapi komplementer.",
+                journal_url: "https://jurnal.stikescendekia.ac.id", submission_url: "https://jurnal.stikescendekia.ac.id/index.php/jik/about/submissions" },
+            { id: 115, title: "Jurnal Kesehatan Komunitas", publisher: "Universitas Andalas", rank: "S4", accreditation: "B",
+                acceptance_rate: 50, open_access_type: "Open Access", scope_description: "Kesehatan masyarakat dan keperawatan komunitas.",
+                journal_url: "https://jurnal.fkm.unand.ac.id", submission_url: "https://jurnal.fkm.unand.ac.id/index.php/jkk/about/submissions" },
+            { id: 116, title: "Jurnal Kesehatan Indonesia", publisher: "Poltekkes Surabaya", rank: "S4", accreditation: "B",
+                acceptance_rate: 52, open_access_type: "Open Access", scope_description: "Kesehatan dan keperawatan Indonesia.",
+                journal_url: "https://ejurnal.poltekkes-sby.ac.id", submission_url: "https://ejurnal.poltekkes-sby.ac.id/index.php/JKI/about/submissions" },
+            { id: 117, title: "Jurnal Keperawatan dan Kesehatan", publisher: "STIKES Insan", rank: "S4", accreditation: "C",
+                acceptance_rate: 56, open_access_type: "Open Access", scope_description: "Keperawatan dan kesehatan holistik.",
+                journal_url: "https://jurnal.stikesinsan.ac.id", submission_url: "https://jurnal.stikesinsan.ac.id/index.php/jkk/about/submissions" },
+            { id: 118, title: "Jurnal Kesehatan Global", publisher: "Univ. Hasanuddin", rank: "S4", accreditation: "B",
+                acceptance_rate: 48, open_access_type: "Open Access", scope_description: "Isu kesehatan global dan keperawatan internasional.",
+                journal_url: "https://journal.unhas.ac.id", submission_url: "https://journal.unhas.ac.id/index.php/jkg/about/submissions" },
+            { id: 119, title: "Jurnal Keperawatan Vokasi", publisher: "Poltekkes Jakarta", rank: "S4", accreditation: "C",
+                acceptance_rate: 58, open_access_type: "Open Access", scope_description: "Keperawatan vokasi dan praktik klinis.",
+                journal_url: "https://jurnal.poltekkes-jkt.ac.id", submission_url: "https://jurnal.poltekkes-jkt.ac.id/index.php/jkv/about/submissions" },
+            { id: 120, title: "Jurnal Ilmu Kesehatan", publisher: "Univ. Muhammadiyah", rank: "S5", accreditation: "C",
+                acceptance_rate: 60, open_access_type: "Open Access", scope_description: "Ilmu kesehatan dan keperawatan.",
+                journal_url: "https://jurnal.umy.ac.id", submission_url: "https://jurnal.umy.ac.id/index.php/jik/about/submissions" },
+            { id: 121, title: "Jurnal Keperawatan Terapan", publisher: "STIKES Fajar", rank: "S5", accreditation: "C",
+                acceptance_rate: 62, open_access_type: "Open Access", scope_description: "Aplikasi keperawatan dalam praktik.",
+                journal_url: "https://jurnal.stikesfajar.ac.id", submission_url: "https://jurnal.stikesfajar.ac.id/index.php/jkt/about/submissions" },
+            { id: 122, title: "Jurnal Kesehatan Masyarakat", publisher: "Unnes", rank: "S5", accreditation: "B",
+                acceptance_rate: 55, open_access_type: "Open Access", scope_description: "Kesehatan masyarakat dan keperawatan.",
+                journal_url: "https://journal.unnes.ac.id", submission_url: "https://journal.unnes.ac.id/index.php/jkm/about/submissions" },
+            { id: 123, title: "Jurnal Keperawatan dan Kesehatan", publisher: "Poltekkes Banjarmasin", rank: "S5", accreditation: "C",
+                acceptance_rate: 64, open_access_type: "Open Access", scope_description: "Keperawatan dan kesehatan Kalimantan.",
+                journal_url: "https://jurnal.poltekkes-banjarmasin.ac.id", submission_url: "https://jurnal.poltekkes-banjarmasin.ac.id/index.php/jkk/about/submissions" },
+            { id: 124, title: "Jurnal Kesehatan Prima", publisher: "STIKES Prima", rank: "S6", accreditation: "C",
+                acceptance_rate: 68, open_access_type: "Open Access", scope_description: "Kesehatan dan keperawatan dasar.",
+                journal_url: "https://jurnal.stikesprima.ac.id", submission_url: "https://jurnal.stikesprima.ac.id/index.php/jkp/about/submissions" },
+            { id: 125, title: "Jurnal Keperawatan Sains", publisher: "Poltekkes Gorontalo", rank: "S6", accreditation: "C",
+                acceptance_rate: 70, open_access_type: "Open Access", scope_description: "Ilmu keperawatan dan sains.",
+                journal_url: "https://jurnal.poltekkes-gorontalo.ac.id", submission_url: "https://jurnal.poltekkes-gorontalo.ac.id/index.php/jks/about/submissions" },
+            { id: 126, title: "Jurnal Kesehatan dan Olahraga", publisher: "Univ. Negeri Surabaya", rank: "S6", accreditation: "C",
+                acceptance_rate: 72, open_access_type: "Open Access", scope_description: "Kesehatan dan aktivitas fisik.",
+                journal_url: "https://journal.unesa.ac.id", submission_url: "https://journal.unesa.ac.id/index.php/jko/about/submissions" },
+            { id: 127, title: "Jurnal Keperawatan dan Kebugaran", publisher: "STIKES Karya", rank: "S6", accreditation: "C",
+                acceptance_rate: 74, open_access_type: "Open Access", scope_description: "Keperawatan dan kebugaran.",
+                journal_url: "https://jurnal.stkeskarya.ac.id", submission_url: "https://jurnal.stkeskarya.ac.id/index.php/jkk/about/submissions" }
+        ];
+
+// Normalize and enrich data
+const SCOPUS_JOURNALS = SCOPUS_DATA.map(j => ({
+  ...j,
+  _type: 'scopus',
+  isPriority: PRIORITY_PUBLISHERS.includes(j.publisher),
+  q: j.quartile,
+  acc: j.acceptance_rate,
+  pub: j.publisher,
+  scope: j.scope_description,
+  url: j.journal_url,
+  subUrl: j.submission_url || j.journal_url,
+  avg: j.avg_articles_per_issue,
+  issues: j.total_issues_per_year,
+  vol: j.volumes_per_year,
+  h: j.h_index,
+  oa: j.open_access_type === 'Open Access' ? 'OA' : j.open_access_type === 'Hybrid' ? 'Hybrid' : 'Subscription',
+  trend: [+(j.sjr * 0.85).toFixed(2), +(j.sjr * 0.93).toFixed(2), j.sjr]
+}));
+
+const SINTA_JOURNALS = SINTA_DATA.map(j => ({
+  ...j,
+  _type: 'sinta',
+  q: j.rank,
+  acc: j.acceptance_rate,
+  pub: j.publisher,
+  scope: j.scope_description,
+  url: j.journal_url,
+  subUrl: j.submission_url || j.journal_url,
+  oa: j.open_access_type === 'Open Access' ? 'OA' : j.open_access_type === 'Hybrid' ? 'Hybrid' : 'Subscription'
+}));
+
+const SAMPLES=[
+{title:"The Effect of Telehealth-Based Interventions on Glycemic Control and Self-Management in Type 2 Diabetes: A Randomized Controlled Trial",
+abstract:"Background: Telehealth has emerged as a promising strategy to support chronic disease management. Objective: This randomized controlled trial examined the effect of a 12-week telehealth nursing intervention, comprising remote monitoring, video consultations and mobile app reminders, on HbA1c levels and diabetes self-management behaviors among adults with type 2 diabetes in primary care. Methods: 186 participants were randomized to the telehealth group or usual care; outcomes were assessed at baseline, 12 weeks and 6 months. Results: The telehealth group showed significantly greater reductions in HbA1c and improved self-management scores compared with controls. Conclusion: Telehealth nursing interventions improve glycemic control and can be scaled in primary care settings."},
+{title:"Pengalaman Perawat dalam Memberikan Asuhan Paliatif pada Pasien Kanker Stadium Akhir: Studi Kualitatif Fenomenologi",
+abstract:"Latar belakang: Perawatan paliatif membutuhkan kompetensi etik dan komunikasi yang tinggi dari perawat. Tujuan: Penelitian kualitatif fenomenologi ini mengeksplorasi pengalaman perawat dalam memberikan asuhan paliatif pada pasien kanker stadium akhir di rumah sakit. Metode: Wawancara mendalam dilakukan terhadap 15 perawat dan data dianalisis dengan pendekatan Colaizzi. Hasil: Tiga tema teridentifikasi, yaitu beban emosional, dilema etik dalam pengambilan keputusan akhir hayat, serta kebutuhan dukungan institusional. Kesimpulan: Pelatihan etika keperawatan dan dukungan psikologis bagi perawat paliatif sangat diperlukan untuk menjaga kualitas asuhan dan kesejahteraan perawat."},
+{title:"Hubungan Beban Kerja dan Lingkungan Praktik Profesional dengan Burnout pada Perawat Rawat Inap",
+abstract:"Beban kerja yang tinggi dan lingkungan praktik yang kurang mendukung berkontribusi terhadap burnout perawat. Studi cross-sectional ini melibatkan 240 perawat rawat inap dari empat rumah sakit. Burnout diukur dengan Maslach Burnout Inventory, beban kerja dengan NASA-TLX, dan lingkungan praktik dengan PES-NWI. Analisis regresi logistik menunjukkan beban kerja berlebihan serta rasio pasien-perawat yang tidak memadai berhubungan signifikan dengan kelelahan emosional dan depersonalisasi. Intervensi manajemen keperawatan, penjadwalan fleksibel, dan dukungan kepemimpinan direkomendasikan untuk meningkatkan retensi perawat."},
+{title:"Efektivitas Simulasi High-Fidelity terhadap Kompetensi Klinis dan Kepercayaan Diri Mahasiswa Keperawatan",
+abstract:"Pendidikan keperawatan membutuhkan metode pembelajaran inovatif untuk meningkatkan kompetensi klinis. Penelitian kuasi-eksperimen ini menguji efektivitas simulasi high-fidelity dibandingkan pembelajaran konvensional terhadap kompetensi klinis dan kepercayaan diri mahasiswa keperawatan semester akhir. Sampel terdiri dari 96 mahasiswa yang dibagi menjadi kelompok intervensi dan kontrol. Kompetensi dinilai dengan OSCE dan kuesioner kepercayaan diri. Hasil menunjukkan peningkatan signifikan pada kelompok simulasi. Integrasi simulasi ke dalam kurikulum keperawatan direkomendasikan untuk menyiapkan lulusan yang siap praktik klinik."}
+];
+
+/* ================= STATE & HELPERS ================= */
+const $=s=>document.querySelector(s);
+const $$=s=>Array.from(document.querySelectorAll(s));
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const state={
+  currentTab:'scopus',
+  filters:{scopus:{q:[],oa:[],minAcc:0,pubs:[]},sinta:{q:[],acc:'',minAcc:0,pubs:[]}},
+  lastRun:null,
+  searching:false
+};
+
+function toast(msg,type){
+  const t=document.createElement("div");t.className="toast "+(type||"");
+  t.innerHTML=msg;$("#toasts").appendChild(t);
+  setTimeout(()=>{t.classList.add("out");setTimeout(()=>t.remove(),420)},3400);
+}
+function showView(name){
+  $$(".view").forEach(v=>v.classList.remove("active"));
+  $("#view-"+name).classList.add("active");window.scrollTo(0,0);revealScan();
+}
+
+/* ================= NLP ================= */
+const STOP_EN=new Set("a an the and or of in on at to for with by is are was were be been being as this that these those it its from we our us they their he she his her can may might will would could should shall must not no than then more most less least very also both each all any some into over under about after before between during through above below again further once here there when where why how what which who whom if because while although among against such only own same so too up down out off has have had do does did doing use used using study studies group groups data result results method methods sample based effect effects impact role aim aimed purpose objective objectives conclusion conclusions background however therefore thus participants journal nursing nurse nurses patient patients clinical research analysis assessed measured showed shown significant significantly level levels compared control controls weeks months baseline score scores higher lower".split(" "));
+const STOP_ID=new Set("yang dan dengan pada dalam untuk dari adalah ini itu oleh karena jika atau tidak ada akan dapat telah sudah kami mereka dia saya kita juga lebih sangat serta antara terhadap merupakan menjadi seperti hanya yaitu agar supaya namun tetapi sehingga bahwa apakah bagaimana secara bagi guna tersebut dilakukan menggunakan berdasarkan banyak semua setiap lainnya kemudian setelah sebelum saat selama atas bawah sini situ mana apa siapa kapan berapa mengapa penelitian studi tujuan metode hasil kesimpulan latar belakang bertujuan responden kuesioner yaitu dengan".split(" "));
+function stem(t){
+  t=t.toLowerCase();
+  if(t.length<=3)return t;
+  t=t.replace(/(ing|ed|es)$/,"");
+  if(t.length>4&&!t.endsWith("ss")&&t.endsWith("s"))t=t.slice(0,-1);
+  t=t.replace(/^(meng|meny|mem|me|peng|peny|pem|pe|ber|be|di|ke|ter|se)/,"");
+  t=t.replace(/(kan|an|nya|i)$/,"");
+  return t.length>=3?t:"";
+}
+function tokenize(text){
+  const out=[];
+  text.toLowerCase().split(/[^a-zà-ÿ0-9]+/i).forEach(w=>{
+    if(w.length<3)return;
+    if(STOP_EN.has(w)||STOP_ID.has(w))return;
+    const st=stem(w);
+    if(st&&!STOP_EN.has(st)&&!STOP_ID.has(st))out.push(st);
+  });
+  return out;
+}
+function detectLang(text){
+  const t=" "+text.toLowerCase()+" ";
+  const marks=["yang","dengan","pada","dalam","untuk","dari","adalah","ini","itu","karena","tidak","terhadap","merupakan","sehingga","bahwa","dilakukan","penelitian"];
+  let c=0;marks.forEach(m=>{if(t.includes(" "+m+" "))c++});
+  return c>=3?"id":"en";
+}
+function extractKeywords(text,n){
+  const freq={},first={};
+  text.toLowerCase().split(/[^a-zà-ÿ0-9-]+/i).forEach(w=>{
+    if(w.length<3||STOP_EN.has(w)||STOP_ID.has(w))return;
+    const st=stem(w);if(!st)return;
+    freq[st]=(freq[st]||0)+1;
+    if(!first[st])first[st]=w;
+  });
+  return Object.keys(freq).sort((a,b)=>freq[b]-freq[a]).slice(0,n).map(k=>first[k]);
+}
+
+function buildDocCounts(j){
+  const c={};
+  tokenize(j.scope).forEach(t=>c[t]=(c[t]||0)+1);
+  tokenize(j.title).forEach(t=>c[t]=(c[t]||0)+2);
+  tokenize(j.pub).forEach(t=>c[t]=(c[t]||0)+1);
+  return c;
+}
+SCOPUS_JOURNALS.forEach(j=>{j._doc=buildDocCounts(j);});
+SINTA_JOURNALS.forEach(j=>{j._doc=buildDocCounts(j);});
+
+function computeScores(title,abstract,db){
+  const full=title+" "+abstract;
+  const lang=detectLang(full);
+  const q={};tokenize(full).forEach(t=>q[t]=(q[t]||0)+1);
+  const qNorm=Math.sqrt(Object.values(q).reduce((s,v)=>s+v*v,0))||1;
+  const lowerFull=full.toLowerCase();
+  const scored=db.map(j=>{
+    let dot=0,dNorm=0;
+    for(const k in j._doc){dNorm+=j._doc[k]*j._doc[k];if(q[k])dot+=q[k]*j._doc[k];}
+    dNorm=Math.sqrt(dNorm)||1;
+    const cos=dot/(qNorm*dNorm);
+    let bonus=0;
+    if(j._type==='scopus'){
+      if(j.q==="Q1")bonus+=5;else if(j.q==="Q2")bonus+=2.5;
+      if(j.h>=100)bonus+=2;
+      if(j.sjr>=1.0)bonus+=2;
+    }else{
+      if(j.q==="S1")bonus+=5;else if(j.q==="S2")bonus+=3;
+      else if(j.q==="S3")bonus+=1.5;
+    }
+    if(j.acc>=35)bonus+=4;else if(j.acc>=25)bonus+=2;
+    if(j.oa==="OA")bonus+=3;
+    if(j.isPriority)bonus+=3;
+    let phrase=0;
+    if(lowerFull.includes(j.pub.toLowerCase()))phrase+=3;
+    phrase=Math.min(phrase,12);
+    let score=Math.round(Math.min(cos*260,72)+bonus+phrase);
+    score=Math.max(3,Math.min(98,score));
+    return {j,score};
+  });
+  scored.sort((a,b)=>b.score-a.score||b.j.acc-a.j.acc);
+  return {all:scored,keywords:extractKeywords(full,7),lang};
+}
+
+/* ================= FILTERS ================= */
+const Q_LIST=["Q1","Q2","Q3","Q4"];
+const S_LIST=["S1","S2","S3","S4","S5","S6"];
+const OA_LIST=[["OA","Open Access"],["Hybrid","Hybrid"],["Subscription","Subscription"]];
+const ACC_LIST=[["","Semua"],["A","A"],["B","B"],["C","C"]];
+
+function getPubs(db){return Array.from(new Set(db.map(j=>j.pub))).sort();}
+
+function renderAdvFilters(){
+  const isScopus = state.currentTab === 'scopus';
+  const container = document.getElementById('advInner');
+  if(!container) return;
+
+  if(isScopus){
+    container.innerHTML = `
+      <div class="f-label">Kuartil Scimago</div>
+      <div class="chip-group" id="advQ"></div>
+      <div class="f-label">Jenis Akses</div>
+      <div class="chip-group" id="advOA"></div>
+      <div class="f-label">Min. Acceptance Rate: <span class="acc-val" id="advAccVal">0%</span></div>
+      <input type="range" id="advAcc" min="0" max="50" step="5" value="0">
+    `;
+    renderAdvChips();
+  }else{
+    container.innerHTML = `
+      <div class="f-label">Peringkat SINTA</div>
+      <div class="chip-group" id="advQ"></div>
+      <div class="f-label">Jenis Akses</div>
+      <div class="chip-group" id="advOA"></div>
+      <div class="f-label">Akreditasi</div>
+      <div class="chip-group" id="advAcc"></div>
+    `;
+    renderAdvChipsSinta();
+  }
+}
+
+function renderAdvChips(){
+  const f = state.filters.scopus;
+  const qEl = document.getElementById('advQ');
+  const oaEl = document.getElementById('advOA');
+  if(!qEl || !oaEl) return;
+  qEl.innerHTML = Q_LIST.map(q=>`<button type="button" class="fchip ${q.toLowerCase()} ${f.q.includes(q)?"on":""}" data-action="adv-q" data-v="${q}">${q}</button>`).join("");
+  oaEl.innerHTML = OA_LIST.map(([v,l])=>`<button type="button" class="fchip ${f.oa.includes(v)?"on":""}" data-action="adv-oa" data-v="${v}">${l}</button>`).join("");
+  const accEl = document.getElementById('advAcc');
+  const accVal = document.getElementById('advAccVal');
+  if(accEl){accEl.value=f.minAcc; if(accVal)accVal.textContent=f.minAcc+"%";}
+}
+
+function renderAdvChipsSinta(){
+  const f = state.filters.sinta;
+  const qEl = document.getElementById('advQ');
+  const oaEl = document.getElementById('advOA');
+  const accEl = document.getElementById('advAcc');
+  if(!qEl || !oaEl || !accEl) return;
+  qEl.innerHTML = S_LIST.map(q=>`<button type="button" class="fchip s${q.slice(1)} ${f.q.includes(q)?"on":""}" data-action="adv-q" data-v="${q}">${q}</button>`).join("");
+  oaEl.innerHTML = OA_LIST.map(([v,l])=>`<button type="button" class="fchip ${f.oa.includes(v)?"on":""}" data-action="adv-oa" data-v="${v}">${l}</button>`).join("");
+  accEl.innerHTML = ACC_LIST.map(([v,l])=>`<button type="button" class="fchip ${f.acc===v?"on":""}" data-action="adv-accred" data-v="${v}">${l}</button>`).join("");
+}
+
+function renderFilterPanel(){
+  const isScopus = state.currentTab === 'scopus';
+  const db = isScopus ? SCOPUS_JOURNALS : SINTA_JOURNALS;
+  const f = isScopus ? state.filters.scopus : state.filters.sinta;
+  const pubs = getPubs(db);
+  const container = document.getElementById('filterContent');
+  if(!container) return;
+
+  if(isScopus){
+    container.innerHTML = `
+      <div class="fsec"><span class="flab">Kuartil Scimago</span><div id="fltQ">${Q_LIST.map(q=>`<label class="check-row"><input type="checkbox" data-flt="q" value="${q}" ${f.q.includes(q)?"checked":""}> <span class="q-badge sm ${q.toLowerCase()}">${q}</span></label>`).join("")}</div></div>
+      <div class="fsec"><span class="flab">Jenis Akses</span><div id="fltOA">${OA_LIST.map(([v,l])=>`<label class="check-row"><input type="checkbox" data-flt="oa" value="${v}" ${f.oa.includes(v)?"checked":""}> ${l}</label>`).join("")}</div></div>
+      <div class="fsec"><span class="flab">Min. Acceptance Rate — <span class="acc-val" id="fltAccVal">${f.minAcc}%</span></span><input type="range" id="fltAcc" min="0" max="50" step="5" value="${f.minAcc}"></div>
+      <div class="fsec"><span class="flab">Penerbit</span><div class="pub-list" id="fltPub">${pubs.map(p=>`<label class="check-row"><input type="checkbox" data-flt="pub" value="${esc(p)}" ${f.pubs.includes(p)?"checked":""}> ${esc(p)} <span style="color:var(--ink-3);font-size:11px">(${db.filter(j=>j.pub===p).length})</span></label>`).join("")}</div></div>
+    `;
+  }else{
+    container.innerHTML = `
+      <div class="fsec"><span class="flab">Peringkat SINTA</span><div id="fltQ">${S_LIST.map(q=>`<label class="check-row"><input type="checkbox" data-flt="q" value="${q}" ${f.q.includes(q)?"checked":""}> <span class="s-badge sm s${q.slice(1)}">${q}</span></label>`).join("")}</div></div>
+      <div class="fsec"><span class="flab">Jenis Akses</span><div id="fltOA">${OA_LIST.map(([v,l])=>`<label class="check-row"><input type="checkbox" data-flt="oa" value="${v}" ${f.oa.includes(v)?"checked":""}> ${l}</label>`).join("")}</div></div>
+      <div class="fsec"><span class="flab">Akreditasi</span><div id="fltAccred">${ACC_LIST.slice(1).map(([v,l])=>`<label class="check-row"><input type="radio" name="accred" data-flt="accred" value="${v}" ${f.acc===v?"checked":""}> Akreditasi ${l}</label>`).join("")}<label class="check-row"><input type="radio" name="accred" data-flt="accred" value="" ${f.acc===""?"checked":""}> Semua Akreditasi</label></div></div>
+      <div class="fsec"><span class="flab">Min. Acceptance Rate — <span class="acc-val" id="fltAccVal">${f.minAcc}%</span></span><input type="range" id="fltAcc" min="0" max="80" step="5" value="${f.minAcc}"></div>
+      <div class="fsec"><span class="flab">Penerbit</span><div class="pub-list" id="fltPub">${pubs.map(p=>`<label class="check-row"><input type="checkbox" data-flt="pub" value="${esc(p)}" ${f.pubs.includes(p)?"checked":""}> ${esc(p)} <span style="color:var(--ink-3);font-size:11px">(${db.filter(j=>j.pub===p).length})</span></label>`).join("")}</div></div>
+    `;
+  }
+}
+
+function applyFilters(){
+  if(!state.lastRun)return[];
+  const isScopus = state.currentTab === 'scopus';
+  const f = isScopus ? state.filters.scopus : state.filters.sinta;
+  return state.lastRun.all.filter(r=>{
+    const j = r.j;
+    if(f.q.length && !f.q.includes(j.q)) return false;
+    if(f.oa.length && !f.oa.includes(j.oa)) return false;
+    if(j.acc < f.minAcc) return false;
+    if(f.pubs.length && !f.pubs.includes(j.pub)) return false;
+    if(!isScopus && f.acc && j.accreditation !== f.acc) return false;
+    return true;
+  }).slice(0,20);
+}
+
+/* ================= RESULTS ================= */
+function accClass(a){return a>=30?"acc-hi":a>=18?"acc-md":"acc-lo";}
+function oaBadge(oa){if(oa==="OA")return '<span class="oa-badge oa">Open Access</span>';if(oa==="Hybrid")return '<span class="oa-badge hybrid">Hybrid</span>';return '<span class="oa-badge sub">Subscription</span>';}
+function ringSVG(score){
+  const C=144.51;
+  return `<div class="ring-box"><svg class="ring-svg" viewBox="0 0 56 56"><circle class="ring-bg" cx="28" cy="28" r="23"/><circle class="ring-fg ${score>=75?"hi":""}" cx="28" cy="28" r="23" stroke-dasharray="${C}" stroke-dashoffset="${C}" data-off="${(C*(1-score/100)).toFixed(1)}"/><text x="28" y="33" text-anchor="middle" class="ring-t">${score}</text></svg><span class="ring-lbl">Skor<b>Relevansi</b></span></div>`;
+}
+
+function cardHTML(r,i){
+  const j=r.j;
+  const isScopus = j._type === 'scopus';
+  const badgeClass = isScopus ? j.q.toLowerCase() : 's'+j.q.slice(1);
+  const badgeTag = isScopus ? `<span class="q-badge sm ${badgeClass}">${j.q}</span>` : `<span class="s-badge sm ${badgeClass}">${j.q}</span>`;
+  const priorityTag = j.isPriority ? '<span class="prio-tag"><i class="fas fa-star" style="font-size:10px"></i> Prioritas</span>' : '';
+  const hotTag = j.acc>=30 ? '<span class="hot-tag">🔥 Peluang besar</span>' : '';
+
+  let metricsHTML = '';
+  if(isScopus){
+    metricsHTML = `
+      <div class="jc-m"><div class="mv">${j.sjr.toFixed(2)}</div><div class="mk">SJR</div></div>
+      <div class="jc-m"><div class="mv">${j.h}</div><div class="mk">H-index</div></div>
+      <div class="jc-m"><div class="mv"><i class="acc-dot ${accClass(j.acc)}"></i>${j.acc}%</div><div class="mk">Acceptance</div></div>
+      <div class="jc-m"><div class="mv" style="font-size:11.5px;padding-top:3px">${j.issues}x</div><div class="mk">Issues/th</div></div>
+      <div class="jc-m"><div class="mv">±${j.avg}</div><div class="mk">Art/issue</div></div>
+    `;
+  }else{
+    metricsHTML = `
+      <div class="jc-m"><div class="mv">${j.accreditation}</div><div class="mk">Akreditasi</div></div>
+      <div class="jc-m"><div class="mv"><i class="acc-dot ${accClass(j.acc)}"></i>${j.acc}%</div><div class="mk">Acceptance</div></div>
+      <div class="jc-m"><div class="mv">${j.oa}</div><div class="mk">Akses</div></div>
+      <div class="jc-m"><div class="mv">${j.pub}</div><div class="mk">Penerbit</div></div>
+    `;
+  }
+
+  return `<article class="jcard" style="--d:${(i*0.06).toFixed(2)}s">
+    <div class="jc-top"><span class="pub-chip">${esc(j.pub)}</span>${badgeTag}${oaBadge(j.oa)}${priorityTag}${hotTag}<span class="idx">#${i+1}</span></div>
+    <h3><a data-action="detail" data-id="${j.id}" data-type="${j._type}" href="javascript:void(0)">${esc(j.title)}</a></h3>
+    <div class="jc-metrics" style="grid-template-columns:repeat(${isScopus?5:4},1fr)">${metricsHTML}</div>
+    <div class="jc-foot">${ringSVG(r.score)}
+      <div class="jc-btns"><button class="btn btn-ghost btn-sm" data-action="detail" data-id="${j.id}" data-type="${j._type}">Detail</button><a class="btn btn-primary btn-sm" href="${j.subUrl}" target="_blank" rel="noopener">Kirim ↗</a></div>
+    </div></article>`;
+}
+
+function renderResults(){
+  const list=applyFilters();
+  const run=state.lastRun;
+  const isScopus = state.currentTab === 'scopus';
+  const maxScore=list.length?list[0].score:0;
+  const dbSize = isScopus ? SCOPUS_JOURNALS.length : SINTA_JOURNALS.length;
+
+  document.getElementById('resultsTitle').textContent = `Rekomendasi Jurnal ${isScopus?'Scopus':'SINTA'} untuk Naskah Anda`;
+  document.getElementById('resSummary').innerHTML=`<span class="count-pill">Ditemukan ${list.length} jurnal</span>
+    <span class="lang-pill">${run.lang==="id"?"🇮 Bahasa Indonesia":"🇬🇧 Bahasa Inggris"}</span>
+    <span>diurutkan berdasarkan skor relevansi • ${dbSize} jurnal dianalisis • skor tertinggi <b class="mono">${maxScore}</b></span>`;
+  document.getElementById('kwWrap').innerHTML=`<span class="lbl">Kata kunci terdeteksi:</span>`+run.keywords.map(k=>`<span class="kw-chip">${esc(k)}</span>`).join("");
+  const grid=document.getElementById('resultsGrid'),empty=document.getElementById('emptyState');
+  if(!list.length){
+    grid.innerHTML="";
+    empty.innerHTML=`<div class="empty-state"><div class="big">∅</div><h3>Tidak ada jurnal yang cocok dengan filter ini</h3><p>Coba longgarkan filter kuartil, jenis akses, atau minimal acceptance rate Anda.</p><button class="btn btn-primary" data-action="reset-filters">Bersihkan Semua Filter</button></div>`;
+  }else{
+    empty.innerHTML="";
+    grid.innerHTML=list.map((r,i)=>cardHTML(r,i)).join("");
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      document.querySelectorAll("#resultsGrid .ring-fg").forEach(c=>c.style.strokeDashoffset=c.dataset.off);
+    }));
+  }
+}
+
+/* ================= SEARCH FLOW ================= */
+function setSearchBtn(loading){
+  const b=document.getElementById('btnSearch');
+  b.disabled=loading;
+  const label = state.currentTab === 'scopus' ? 'Cari Jurnal Scopus' : 'Cari Jurnal SINTA';
+  b.innerHTML=loading?`⏳ Menganalisis Naskah…`:`${label} <span class="arr">→</span>`;
+}
+
+function runSearch(){
+  if(state.searching)return;
+  const title=document.getElementById('inpTitle').value.trim();
+  const abstract=document.getElementById('inpAbstract').value.trim();
+  const err=document.getElementById('formErr');
+  let bad=false;
+  document.getElementById('inpTitle').classList.remove('err');
+  document.getElementById('inpAbstract').classList.remove('err');
+  if(!title){document.getElementById('inpTitle').classList.add('err');bad=true;}
+  if(!abstract){document.getElementById('inpAbstract').classList.add('err');bad=true;}
+  if(bad){err.classList.add('show');return;}
+  err.classList.remove('show');
+  state.searching=true;setSearchBtn(true);
+  try{
+    const db = state.currentTab === 'scopus' ? SCOPUS_JOURNALS : SINTA_JOURNALS;
+    const run=computeScores(title,abstract,db);
+    state.lastRun=run;
+    showLoading(run);
+  }catch(ex){
+    state.searching=false;setSearchBtn(false);
+    toast("⚠ Terjadi kesalahan saat analisis: "+esc(ex.message),"warn");
+  }
+}
+
+function showLoading(run){
+  const ov=document.getElementById('loadingOverlay');ov.classList.add('show');document.body.classList.add('no-scroll');
+  const steps=document.querySelectorAll('#ldSteps li');steps.forEach(li=>li.classList.remove('active','done'));
+  document.getElementById('ldKw').classList.remove('show');document.getElementById('ldKw').innerHTML='';
+  document.getElementById('ldBarFill').style.width='0%';document.getElementById('ldPct').textContent='0%';
+  document.getElementById('ldS1').textContent=run.lang==='id'?'Bahasa Indonesia terdeteksi — preprocessing teks…':'Bahasa Inggris terdeteksi — preprocessing teks…';
+  const dur=[460,520,560,520,440];let acc=0;
+  const finish=()=>{
+    try{renderResults();showView('results');renderFilterPanel();}
+    catch(ex){toast('⚠ Gagal merender hasil pencarian.','warn');}
+    finally{
+      ov.classList.remove('show');document.body.classList.remove('no-scroll');
+      state.searching=false;setSearchBtn(false);
+    }
+  };
+  steps.forEach((li,i)=>{
+    const startDelay = acc;
+    acc += dur[i];
+    const endDelay = acc;
+    setTimeout(()=>li.classList.add('active'),startDelay);
+    setTimeout(()=>{
+      li.classList.remove('active');li.classList.add('done');
+      const pct=Math.round(((i+1)/steps.length)*100);
+      document.getElementById('ldBarFill').style.width=pct+'%';document.getElementById('ldPct').textContent=pct+'%';
+      if(i===1){document.getElementById('ldKw').innerHTML=run.keywords.slice(0,6).map(k=>`<span class="kw-chip">${esc(k)}</span>`).join('');document.getElementById('ldKw').classList.add('show');}
+      if(i===steps.length-1)setTimeout(finish,420);
+    },endDelay);
+  });
+}
+window.addEventListener('error',()=>{
+  const ov=document.getElementById('loadingOverlay');
+  if(ov.classList.contains('show')){
+    ov.classList.remove('show');document.body.classList.remove('no-scroll');
+    state.searching=false;setSearchBtn(false);
+    toast('⚠ Terjadi kesalahan tak terduga. Silakan coba lagi.','warn');
+  }
+},true);
+
+/* ================= DETAIL ================= */
+function openDetail(id,type){
+  const db = type==='scopus'?SCOPUS_JOURNALS:SINTA_JOURNALS;
+  const j=db.find(x=>x.id===id);if(!j)return;
+  const isScopus = j._type === 'scopus';
+  const prob=j.acc>=35?{c:'pb-green',t:'Peluang penerimaan besar',d:`Acceptance rate ${j.acc}% tergolong tinggi. Jurnal ini layak menjadi target utama naskah Anda.`}:
+    j.acc>=20?{c:'pb-amber',t:'Peluang moderat',d:`Acceptance rate ${j.acc}%. Optimalkan metodologi dan kesesuaian scope sebelum submit.`}:
+    {c:'pb-red',t:'Sangat kompetitif',d:`Acceptance rate hanya ${j.acc}%. Pastikan kesesuaian scope sempurna dan naskah dalam kondisi terbaik.`};
+
+  let tilesHTML = '';
+  if(isScopus){
+    tilesHTML = `
+      <div class="tile"><div class="tv" style="color:var(--blue-d)">${j.sjr.toFixed(2)}</div><div class="tk">SJR Score</div><div class="ts">SCImago Journal Rank</div></div>
+      <div class="tile"><div class="tv">${j.h}</div><div class="tk">H-index</div><div class="ts">Produktivitas & sitasi</div></div>
+      <div class="tile"><div class="tv"><i class="acc-dot ${accClass(j.acc)}"></i>${j.acc}%</div><div class="tk">Acceptance Rate</div></div>
+      <div class="tile"><div class="tv" style="font-size:16px;padding-top:6px">${j.issues} issues/th</div><div class="tk">Frekuensi Terbit</div></div>
+      <div class="tile"><div class="tv">± ${j.avg}</div><div class="tk">Artikel / Issue</div></div>
+      <div class="tile"><div class="tv" style="font-size:16px;padding-top:6px">${j.oa==='OA'?'Open Access':j.oa==='Hybrid'?'Hybrid OA':'Subscription'}</div><div class="tk">Jenis Akses</div></div>
+    `;
+  }else{
+    tilesHTML = `
+      <div class="tile"><div class="tv" style="color:var(--blue-d)">${j.q}</div><div class="tk">Peringkat SINTA</div><div class="ts">Akreditasi ${j.accreditation}</div></div>
+      <div class="tile"><div class="tv"><i class="acc-dot ${accClass(j.acc)}"></i>${j.acc}%</div><div class="tk">Acceptance Rate</div></div>
+      <div class="tile"><div class="tv" style="font-size:16px;padding-top:6px">${j.oa==='OA'?'Open Access':j.oa==='Hybrid'?'Hybrid OA':'Subscription'}</div><div class="tk">Jenis Akses</div></div>
+      <div class="tile"><div class="tv">${j.pub}</div><div class="tk">Penerbit</div></div>
+    `;
+  }
+
+  const badge = isScopus ? `<span class="q-badge ${j.q.toLowerCase()}">${j.q} — Scimago 2024</span>` : `<span class="s-badge s${j.q.slice(1)}">${j.q} — SINTA</span>`;
+  const priorityBadge = j.isPriority ? '<span class="prio-tag"><i class="fas fa-star" style="font-size:10px"></i> Prioritas Publisher</span>' : '';
+
+  document.getElementById('detailBody').innerHTML=`
+  <div class="dt-hero">
+    <button class="crumb-back" data-action="back-from-detail">← Kembali ke Rekomendasi</button>
+    <h1>${esc(j.title)}</h1>
+    <div class="dt-pub"><span class="pub-chip">${esc(j.pub)}</span><span class="mono" style="font-size:12px">${isScopus?'Scopus':'SINTA Nasional'}</span></div>
+    <div class="dt-badges">${badge}${oaBadge(j.oa)}${priorityBadge}${j.acc>=30?'<span class="hot-tag">🔥 Peluang besar</span>':''}</div>
+  </div>
+  <div class="dt-grid">
+    <div>
+      <div class="dt-card"><h3><span class="tick">◆</span>Metrik Utama</h3>
+        <div class="tile-grid">${tilesHTML}</div>
+      </div>
+      ${isScopus?`<div class="dt-card"><h3><span class="tick">📈</span>Tren SJR — Estimasi 3 Tahun</h3>
+        <div class="chart-box"><svg viewBox="0 0 620 200" style="width:100%;height:auto">
+          <defs><linearGradient id="agrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0F6FB0" stop-opacity=".28"/><stop offset="100%" stop-color="#0F6FB0" stop-opacity="0"/></linearGradient></defs>
+          <line x1="46" y1="20" x2="600" y2="20" stroke="#E4EDF3" stroke-width="1"/><text x="37" y="24" text-anchor="end" font-size="10.5" fill="#8AA0B3" font-family="JetBrains Mono,monospace">${j.trend[2].toFixed(2)}</text>
+          <line x1="46" y1="100" x2="600" y2="100" stroke="#E4EDF3" stroke-width="1"/><text x="37" y="104" text-anchor="end" font-size="10.5" fill="#8AA0B3" font-family="JetBrains Mono,monospace">${((j.trend[0]+j.trend[2])/2).toFixed(2)}</text>
+          <line x1="46" y1="166" x2="600" y2="166" stroke="#E4EDF3" stroke-width="1"/><text x="37" y="170" text-anchor="end" font-size="10.5" fill="#8AA0B3" font-family="JetBrains Mono,monospace">${j.trend[0].toFixed(2)}</text>
+          <path d="M46 ${166-(j.trend[0]-j.trend[0])/(j.trend[2]-j.trend[0]+0.01)*146} Q200 ${166-(j.trend[1]-j.trend[0])/(j.trend[2]-j.trend[0]+0.01)*146} 323 ${166-(j.trend[1]-j.trend[0])/(j.trend[2]-j.trend[0]+0.01)*146} T600 ${166-(j.trend[2]-j.trend[0])/(j.trend[2]-j.trend[0]+0.01)*146}" fill="none" stroke="#0F6FB0" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="46" cy="166" r="5" fill="#0F6FB0" stroke="#fff" stroke-width="2.5"/><text x="46" y="153" text-anchor="middle" font-size="12" font-weight="700" fill="#0A2540" font-family="JetBrains Mono,monospace">${j.trend[0].toFixed(2)}</text><text x="46" y="188" text-anchor="middle" font-size="11" fill="#8AA0B3" font-weight="600">2023</text>
+          <circle cx="323" cy="${166-(j.trend[1]-j.trend[0])/(j.trend[2]-j.trend[0]+0.01)*146}" r="5" fill="#0F6FB0" stroke="#fff" stroke-width="2.5"/><text x="323" y="${166-(j.trend[1]-j.trend[0])/(j.trend[2]-j.trend[0]+0.01)*146-13}" text-anchor="middle" font-size="12" font-weight="700" fill="#0A2540" font-family="JetBrains Mono,monospace">${j.trend[1].toFixed(2)}</text><text x="323" y="188" text-anchor="middle" font-size="11" fill="#8AA0B3" font-weight="600">2024</text>
+          <circle cx="600" cy="${166-(j.trend[2]-j.trend[0])/(j.trend[2]-j.trend[0]+0.01)*146}" r="5" fill="#0F6FB0" stroke="#fff" stroke-width="2.5"/><text x="600" y="${166-(j.trend[2]-j.trend[0])/(j.trend[2]-j.trend[0]+0.01)*146-13}" text-anchor="middle" font-size="12" font-weight="700" fill="#0A2540" font-family="JetBrains Mono,monospace">${j.trend[2].toFixed(2)}</text><text x="600" y="188" text-anchor="middle" font-size="11" fill="#8AA0B3" font-weight="600">2025</text>
+        </svg></div>
+        <div class="chart-legend"><span>● Nilai SJR tahunan (estimasi)</span><span style="color:${j.trend[2]>=j.trend[0]?'var(--green)':'var(--red)'}">${j.trend[2]>=j.trend[0]?'↗ Tren naik':'↘ Tren turun'} ${(((j.trend[2]-j.trend[0])/j.trend[0])*100).toFixed(1)}%</span></div>
+      </div>`:''}
+      <div class="dt-card"><h3><span class="tick">¶</span>Aim & Scope</h3><p class="dt-scope">${esc(j.scope)}</p></div>
+    </div>
+    <div class="dt-side">
+      <div class="dt-card">
+        <div class="prob-banner ${prob.c}"><div style="font-size:22px">${j.acc>=35?'✅':j.acc>=20?'⚡':'⚠️'}</div><div><b>${prob.t}</b>${prob.d}</div></div>
+        <ul class="meta-list">
+          <li><span class="k">${isScopus?'Kuartil':'Peringkat'}</span><span class="v">${j.q} ${isScopus?'(Nursing)':'SINTA'}</span></li>
+          <li><span class="k">Penerbit</span><span class="v">${esc(j.pub)}</span></li>
+          ${isScopus?`<li><span class="k">Total terbitan/th</span><span class="v">${j.issues} issues</span></li>
+          <li><span class="k">SJR Score</span><span class="v">${j.sjr.toFixed(2)}</span></li>
+          <li><span class="k">H-index</span><span class="v">${j.h}</span></li>`:`<li><span class="k">Akreditasi</span><span class="v">${j.accreditation}</span></li>`}
+          <li><span class="k">Acceptance Rate</span><span class="v">${j.acc}%</span></li>
+          <li><span class="k">Status</span><span class="v" style="color:var(--green)">Aktif ✓</span></li>
+        </ul>
+        <div class="dt-cta">
+          <a class="btn btn-primary" href="${j.subUrl}" target="_blank" rel="noopener">📤 Kirim Naskah — Submission Portal</a>
+          <a class="btn btn-ghost" href="${j.url}" target="_blank" rel="noopener">Kunjungi Website ↗</a>
+          ${isScopus?`<a class="btn btn-ghost" href="https://www.scimagojr.com/journalsearch.php?q=${encodeURIComponent(j.title)}" target="_blank" rel="noopener">Lihat di SCImago ↗</a>`:''}
+        </div>
+      </div>
+    </div>
+  </div>`;
+  showView('detail');
+}
+
+/* ================= EVENTS ================= */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-action]');if(!t)return;
+  const a=t.dataset.action;
+  if(a==='nav'){e.preventDefault();showView(t.dataset.view);}
+  else if(a==='scroll-how'){e.preventDefault();if(!document.getElementById('view-home').classList.contains('active'))showView('home');setTimeout(()=>document.getElementById('cara-kerja').scrollIntoView({behavior:'smooth'}),80);}
+  else if(a==='fill-sample'){const s=SAMPLES[+t.dataset.ex];document.getElementById('inpTitle').value=s.title;document.getElementById('inpAbstract').value=s.abstract;
+    document.getElementById('cntTitle').textContent=s.title.length+'/300';document.getElementById('cntAbstract').textContent=s.abstract.length+'/3000';
+    document.getElementById('inpTitle').classList.remove('err');document.getElementById('inpAbstract').classList.remove('err');document.getElementById('formErr').classList.remove('show');
+    toast('📋 Contoh naskah dimuat — tekan <b>Cari Jurnal '+state.currentTab.toUpperCase()+'</b>.');}
+  else if(a==='toggle-adv'){document.getElementById('advPanel').classList.toggle('open');document.getElementById('advToggle').classList.toggle('open');}
+  else if(a==='adv-q'){const v=t.dataset.v;const isScopus=state.currentTab==='scopus';const f=isScopus?state.filters.scopus.q:state.filters.sinta.q;const i=f.indexOf(v);if(i>-1)f.splice(i,1);else f.push(v);if(isScopus)renderAdvChips();else renderAdvChipsSinta();renderFilterPanel();if(state.lastRun)renderResults();}
+  else if(a==='adv-oa'){const v=t.dataset.v;const isScopus=state.currentTab==='scopus';const f=isScopus?state.filters.scopus.oa:state.filters.sinta.oa;const i=f.indexOf(v);if(i>-1)f.splice(i,1);else f.push(v);if(isScopus)renderAdvChips();else renderAdvChipsSinta();renderFilterPanel();if(state.lastRun)renderResults();}
+  else if(a==='adv-accred'){state.filters.sinta.acc=t.dataset.v;renderAdvChipsSinta();renderFilterPanel();if(state.lastRun)renderResults();}
+  else if(a==='reset-filters'){
+    if(state.currentTab==='scopus')state.filters.scopus={q:[],oa:[],minAcc:0,pubs:[]};
+    else state.filters.sinta={q:[],acc:'',minAcc:0,pubs:[]};
+    renderAdvFilters();renderFilterPanel();if(state.lastRun)renderResults();
+    toast('↺ Semua filter direset.');
+  }
+  else if(a==='toggle-mob-filter'){document.getElementById('filterPanel').classList.toggle('mob-open');}
+  else if(a==='detail'){e.preventDefault();openDetail(+t.dataset.id,t.dataset.type);}
+  else if(a==='back-from-detail'){showView('results');}
+});
+
+document.getElementById('searchForm').addEventListener('submit',e=>{e.preventDefault();runSearch();});
+
+document.getElementById('searchTabs').addEventListener('click',e=>{
+  const btn=e.target.closest('.tab-btn');if(!btn)return;
+  document.querySelectorAll('#searchTabs .tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  state.currentTab=btn.dataset.tab;
+  const searchBtn=document.getElementById('btnSearch');
+  searchBtn.innerHTML=state.currentTab==='scopus'?'Cari Jurnal Scopus <span class="arr">→</span>':'Cari Jurnal SINTA <span class="arr">→</span>';
+  renderAdvFilters();
+  if(state.lastRun){
+    state.lastRun=null;
+    document.getElementById('resultsGrid').innerHTML='';
+    document.getElementById('emptyState').innerHTML='';
+    document.getElementById('resSummary').innerHTML='';
+    document.getElementById('kwWrap').innerHTML='';
+  }
+});
+
+document.getElementById('filterPanel').addEventListener('change',e=>{
+  const c=e.target;if(!c.dataset.flt)return;
+  const f=state.currentTab==='scopus'?state.filters.scopus:state.filters.sinta;
+  const flt=c.dataset.flt;
+  if(flt==='q'){f.q=Array.from(document.querySelectorAll('#fltQ input:checked')).map(x=>x.value);}
+  else if(flt==='oa'){f.oa=Array.from(document.querySelectorAll('#fltOA input:checked')).map(x=>x.value);}
+  else if(flt==='pub'){f.pubs=Array.from(document.querySelectorAll('#fltPub input:checked')).map(x=>x.value);}
+  else if(flt==='accred'){f.acc=c.value;}
+  if(state.currentTab==='scopus')renderAdvChips();else renderAdvChipsSinta();
+  if(state.lastRun)renderResults();
+});
+
+document.getElementById('advPanel').addEventListener('change',e=>{
+  const c=e.target;
+  if(c.id==='advAcc'){
+    const val=+c.value;
+    state.filters.scopus.minAcc=val;
+    document.getElementById('advAccVal').textContent=val+'%';
+    renderFilterPanel();
+    if(state.lastRun)renderResults();
+  }
+});
+
+document.getElementById('filterPanel').addEventListener('input',e=>{
+  if(e.target.id==='fltAcc'){
+    const val=+e.target.value;
+    const f=state.currentTab==='scopus'?state.filters.scopus:state.filters.sinta;
+    f.minAcc=val;
+    document.getElementById('fltAccVal').textContent=val+'%';
+    if(state.currentTab==='scopus' && document.getElementById('advAcc')){document.getElementById('advAcc').value=val;document.getElementById('advAccVal').textContent=val+'%';}
+  }
+});
+
+document.getElementById('filterPanel').addEventListener('change',e=>{
+  if(e.target.id==='fltAcc'){if(state.lastRun)renderResults();}
+});
+
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){/* modal close if any */}});
+
+/* ================= MISC ================= */
+function bindCounters(){
+  const t=document.getElementById('inpTitle'),a=document.getElementById('inpAbstract');
+  t.addEventListener('input',()=>{document.getElementById('cntTitle').textContent=t.value.length+'/300';document.getElementById('cntTitle').classList.toggle('warn',t.value.length>270);});
+  a.addEventListener('input',()=>{document.getElementById('cntAbstract').textContent=a.value.length+'/3000';document.getElementById('cntAbstract').classList.toggle('warn',a.value.length>2850);});
+}
+function countUp(el){
+  const target=parseFloat(el.dataset.count),suffix=el.dataset.suffix||'',fmt=el.dataset.fmt==='id';
+  const t0=performance.now(),dur=1500;
+  function tick(t){const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3),v=Math.round(target*e);
+    el.textContent=(fmt?v.toLocaleString('id-ID'):v)+suffix;
+    if(p<1)requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+let observer=null;
+function revealScan(){
+  if(!observer){
+    observer=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('revealed');observer.unobserve(en.target);
+      en.target.querySelectorAll('.st-num[data-count]').forEach(countUp);}});},{threshold:.18});
+  }
+  document.querySelectorAll('[data-reveal]:not(.revealed)').forEach(el=>observer.observe(el));
+}
+(function(){const tr=document.getElementById('mqTrack');if(tr)tr.innerHTML+=tr.innerHTML;})();
+
+/* INIT */
+renderAdvFilters();
+bindCounters();
+revealScan();
+</script>
+</body>
+</html>

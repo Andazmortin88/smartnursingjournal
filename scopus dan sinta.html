@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Andaz Journal – Scopus & SINTA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    <style>
+        body { background: #f1f5f9; }
+        .glass-card { background: rgba(255,255,255,0.8); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.5); }
+        .filter-btn { transition: all 0.2s; cursor: pointer; }
+        .filter-btn.active { background: #1e3a8a; color: white; box-shadow: 0 4px 12px rgba(30,58,138,0.3); }
+        .journal-card { transition: transform 0.2s, box-shadow 0.2s; }
+        .journal-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -12px rgba(0,0,0,0.2); }
+        .badge-access { font-size: 0.65rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 9999px; }
+        .badge-open { background: #d1fae5; color: #065f46; }
+        .badge-hybrid { background: #fef3c7; color: #92400e; }
+        .badge-sub { background: #e2e8f0; color: #1e293b; }
+        .badge-priority { background: #dbeafe; color: #1e3a8a; border: 1px solid #93bbfc; }
+        .modal-backdrop { background: rgba(0,0,0,0.5); backdrop-filter: blur(4px); }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #e2e8f0; }
+        ::-webkit-scrollbar-thumb { background: #1e3a8a; border-radius: 10px; }
+        .relevance-bar { height: 4px; background: #e2e8f0; border-radius: 4px; overflow: hidden; }
+        .relevance-bar span { display: block; height: 100%; background: linear-gradient(90deg, #3b82f6, #1e3a8a); border-radius: 4px; transition: width 0.6s ease; }
+        .publisher-tag { font-size: 0.6rem; background: #eef2ff; color: #1e3a8a; padding: 0.1rem 0.5rem; border-radius: 12px; font-weight: 600; }
+        .btn-submit { background: #0b8a4a; }
+        .btn-submit:hover { background: #0a7a3f; }
+        .tab-btn { transition: all 0.2s; cursor: pointer; }
+        .tab-btn.active { background: #1e3a8a; color: white; box-shadow: 0 4px 12px rgba(30,58,138,0.2); }
+        .priority-star { color: #f59e0b; }
+        .sinta-badge { font-size: 0.6rem; background: #fef3c7; color: #92400e; padding: 0.1rem 0.5rem; border-radius: 12px; font-weight: 700; }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="bg-gradient-to-r from-blue-900 to-blue-700 text-white p-6 text-center shadow-lg">
+        <h1 class="text-4xl font-extrabold tracking-tight"><i class="fas fa-book-open mr-2"></i>Andaz Journal</h1>
+        <p class="text-blue-100 text-lg mt-1">Temukan Jurnal Scopus & SINTA Terbaik untuk Naskah Anda</p>
+        <p class="text-blue-200 text-sm mt-1">
+            <i class="fas fa-database mr-1"></i> 
+            <span id="totalScopus">0</span> Scopus · 
+            <span id="totalSinta">0</span> SINTA
+        </p>
+    </header>
+
+    <!-- MAIN -->
+    <main class="container mx-auto px-4 py-8 max-w-7xl">
+
+        <!-- TAB NAVIGASI -->
+        <div class="flex gap-2 mb-6 border-b border-gray-200 pb-2">
+            <button onclick="switchTab('scopus')" id="tabScopus" class="tab-btn active px-6 py-2 rounded-t-lg font-semibold bg-blue-800 text-white">
+                <i class="fas fa-globe mr-1"></i> Scopus
+            </button>
+            <button onclick="switchTab('sinta')" id="tabSinta" class="tab-btn px-6 py-2 rounded-t-lg font-semibold bg-gray-200 text-gray-700 hover:bg-gray-300">
+                <i class="fas fa-flag mr-1"></i> SINTA
+            </button>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- TAB SCOPUS -->
+        <!-- ============================================================ -->
+        <div id="scopusTab" class="tab-content">
+            <!-- Form Pencarian Scopus -->
+            <div class="glass-card rounded-2xl shadow-xl p-6 mb-8">
+                <div class="flex items-center gap-2 mb-3">
+                    <i class="fas fa-star text-yellow-500"></i>
+                    <span class="text-sm font-semibold text-gray-600">Prioritas: Sage · Taylor & Francis · Wolters Kluwer · Emerald</span>
+                </div>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block font-semibold text-gray-700 mb-1"><i class="fas fa-heading mr-1"></i> Judul Naskah</label>
+                        <input type="text" id="searchTitle" placeholder="Contoh: Efektivitas Terapi Musik pada Lansia"
+                               class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-600 focus:border-transparent outline-none" />
+                    </div>
+                    <div>
+                        <label class="block font-semibold text-gray-700 mb-1"><i class="fas fa-align-left mr-1"></i> Abstrak</label>
+                        <textarea id="searchAbstract" rows="2" placeholder="Tempelkan abstrak penelitian Anda di sini..."
+                                  class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-600 focus:border-transparent outline-none resize-none"></textarea>
+                    </div>
+                </div>
+                <div class="mt-4 flex flex-wrap items-center justify-between gap-4">
+                    <button onclick="performSearchScopus()" id="btnSearchScopus"
+                            class="bg-blue-800 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-full shadow-md transition flex items-center gap-2">
+                        <i class="fas fa-search"></i> Cari Jurnal Scopus
+                    </button>
+                    <div class="text-sm text-gray-500">
+                        <i class="fas fa-database mr-1"></i> <span id="totalScopus2">0</span> jurnal
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filter & Hasil Scopus -->
+            <div class="grid lg:grid-cols-4 gap-6">
+                <div class="lg:col-span-1">
+                    <div class="glass-card rounded-2xl shadow-xl p-5 sticky top-4">
+                        <h3 class="font-bold text-gray-800 text-lg mb-4"><i class="fas fa-sliders-h mr-2"></i>Filter</h3>
+                        <div class="mb-5">
+                            <label class="block font-semibold text-sm text-gray-600 mb-2">Kuartil</label>
+                            <div class="flex flex-wrap gap-2" id="quartileFilter">
+                                <button class="filter-btn px-3 py-1.5 rounded-full text-sm font-medium bg-gray-200 text-gray-700 hover:bg-gray-300" data-value="Q1" onclick="toggleFilterScopus('quartile', this)">Q1</button>
+                                <button class="filter-btn px-3 py-1.5 rounded-full text-sm font-medium bg-gray-200 text-gray-700 hover:bg-gray-300" data-value="Q2" onclick="toggleFilterScopus('quartile', this)">Q2</button>
+                                <button class="filter-btn px-3 py-1.5 rounded-full text-sm font-medium bg-gray-200 text-gray-700 hover:bg-gray-300" data-value="Q3" onclick="toggleFilterScopus('quartile', this)">Q3</button>
+                                <button class="filter-btn px-3 py-1.5 rounded-full text-sm font-medium bg-gray-200 text-gray-700 hover:bg-gray-300" data-value="Q4" onclick="toggleFilterScopus('quartile', this)">Q4</button>
+                            </div>
+                        </div>
+                        <div class="mb-5">
+                            <label class="block font-semibold text-sm text-gray-600 mb-2">Tipe Akses</label>
+                            <div class="flex flex-wrap gap-2" id="accessFilter">
+                                <button class="filter-btn px-3 py-1.5 rounded-full text-sm font-medium bg-gray-200 text-gray-700 hover:bg-gray-300" data-value="Open Access" onclick="toggleFilterScopus('access', this)">Open Access</button>
+                                <button class="filter-btn px-3 py-1.5 rounded-full text-sm font-medium bg-gray-200 text-gray-700 hover:bg-gray-300" data-value="Hybrid" onclick="toggleFilterScopus('access', this)">Hybrid</button>
+                                <button class="filter-btn px-3 py-1.5 rounded-full text-sm font-medium bg-gray-200 text-gray-700 hover:bg-gray-300" data-value="Subscription" onclick="toggleFilterScopus('access', this)">Subscription</button>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block font-semibold text-sm text-gray-600 mb-1">Min. Acceptance Rate (%)</label>
+                            <input type="number" id="minAcceptance" min="0" max="100" placeholder="Contoh: 30"
+                                   class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-600 outline-none" />
+                            <button onclick="applyFiltersScopus()" class="w-full mt-3 bg-blue-800 hover:bg-blue-700 text-white font-semibold py-2 rounded-lg transition">Terapkan Filter</button>
+                            <button onclick="resetFiltersScopus()" class="w-full mt-2 text-sm text-gray-500 hover:text-gray-700 underline">Reset Filter</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-3">
+                    <div id="resultCountScopus" class="text-sm text-gray-500 mb-3 ml-1">
+                        <span id="resultCountNumberScopus">0</span> jurnal ditemukan
+                    </div>
+                    <div id="resultsGridScopus" class="grid md:grid-cols-2 gap-5">
+                        <div class="col-span-2 text-center py-12 text-gray-400">
+                            <i class="fas fa-search text-5xl mb-3 block"></i>
+                            <p class="text-lg">Masukkan judul dan abstrak, lalu klik <strong>Cari Jurnal Scopus</strong></p>
+                            <p class="text-sm">Prioritas: Sage · Taylor & Francis · Wolters Kluwer · Emerald</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- TAB SINTA -->
+        <!-- ============================================================ -->
+        <div id="sintaTab" class="tab-content hidden">
+            <!-- Form Pencarian SINTA -->
+            <div class="glass-card rounded-2xl shadow-xl p-6 mb-8">
+                <div class="flex items-center gap-2 mb-3">
+                    <i class="fas fa-flag text-green-600"></i>
+                    <span class="text-sm font-semibold text-gray-600">Jurnal Nasional Terakreditasi SINTA (S1–S6)</span>
+                </div>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block font-semibold text-gray-700 mb-1"><i class="fas fa-heading mr-1"></i> Judul Naskah</label>
+                        <input type="text" id="searchTitleSinta" placeholder="Contoh: Asuhan Keperawatan pada Pasien Diabetes"
+                               class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-600 focus:border-transparent outline-none" />
+                    </div>
+                    <div>
+                        <label class="block font-semibold text-gray-700 mb-1"><i class="fas fa-align-left mr-1"></i> Abstrak</label>
+                        <textarea id="searchAbstractSinta" rows="2" placeholder="Tempelkan abstrak penelitian Anda di sini..."
+                                  class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-600 focus:border-transparent outline-none resize-none"></textarea>
+                    </div>
+                </div>
+                <div class="mt-4 flex flex-wrap items-center justify-between gap-4">
+                    <button onclick="performSearchSinta()" id="btnSearchSinta"
+                            class="bg-green-700 hover:bg-green-600 text-white font-bold py-3 px-8 rounded-full shadow-md transition flex items-center gap-2">
+                        <i class="fas fa-search"></i> Cari Jurnal SINTA
+                    </button>
+                    <div class="text-sm text-gray-500">
+                        <i class="fas fa-database mr-1"></i> <span id="totalSinta2">0</span> jurnal
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filter & Hasil SINTA -->
+            <div class="grid lg:grid-cols-4 gap-6">
+                <div class="lg:col-span-1">
+                    <div class="glass-card rounded-2xl shadow-xl p-5 sticky top-4">
+                        <h3 class="font-bold text-gray-800 text-lg mb-4"><i class="fas fa-sliders-h mr-2"></i>Filter SINTA</h3>
+                        <div class="mb-5">
+                            <label class="block font-semibold text-sm text-gray-600 mb-2">Peringkat SINTA</label>
+                            <div class="flex flex-wrap gap-2" id="sintaRankFilter">
+                                <button class="filter-btn px-3 py-1.5 rounded-full text-sm font-medium bg-gray-200 text-gray-700 hover:bg-gray-300" data-value="S1" onclick="toggleFilterSinta('rank', this)">S1</button>
+                                <button class="filter-btn px-3 py-1.5 rounded-full text-sm font-medium bg-gray-200 text-gray-700 hover:bg-gray-300" data-value="S2" onclick="toggleFilterSinta('rank', this)">S2</button>
+                                <button class="filter-btn px-3 py-1.5 rounded-full text-sm font-medium bg-gray-200 text-gray-700 hover:bg-gray-300" data-value="S3" onclick="toggleFilterSinta('rank', this)">S3</button>
+                                <button class="filter-btn px-3 py-1.5 rounded-full text-sm font-medium bg-gray-200 text-gray-700 hover:bg-gray-300" data-value="S4" onclick="toggleFilterSinta('rank', this)">S4</button>
+                                <button class="filter-btn px-3 py-1.5 rounded-full text-sm font-medium bg-gray-200 text-gray-700 hover:bg-gray-300" data-value="S5" onclick="toggleFilterSinta('rank', this)">S5</button>
+                                <button class="filter-btn px-3 py-1.5 rounded-full text-sm font-medium bg-gray-200 text-gray-700 hover:bg-gray-300" data-value="S6" onclick="toggleFilterSinta('rank', this)">S6</button>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block font-semibold text-sm text-gray-600 mb-1">Min. Akreditasi</label>
+                            <select id="minAccreditation" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-600 outline-none">
+                                <option value="">Semua</option>
+                                <option value="A">A</option>
+                                <option value="B">B</option>
+                                <option value="C">C</option>
+                            </select>
+                            <button onclick="applyFiltersSinta()" class="w-full mt-3 bg-green-700 hover:bg-green-600 text-white font-semibold py-2 rounded-lg transition">Terapkan Filter</button>
+                            <button onclick="resetFiltersSinta()" class="w-full mt-2 text-sm text-gray-500 hover:text-gray-700 underline">Reset Filter</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-3">
+                    <div id="resultCountSinta" class="text-sm text-gray-500 mb-3 ml-1">
+                        <span id="resultCountNumberSinta">0</span> jurnal ditemukan
+                    </div>
+                    <div id="resultsGridSinta" class="grid md:grid-cols-2 gap-5">
+                        <div class="col-span-2 text-center py-12 text-gray-400">
+                            <i class="fas fa-search text-5xl mb-3 block"></i>
+                            <p class="text-lg">Masukkan judul dan abstrak, lalu klik <strong>Cari Jurnal SINTA</strong></p>
+                            <p class="text-sm">Temukan jurnal nasional terakreditasi yang sesuai</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- MODAL DETAIL -->
+    <div id="detailModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 modal-backdrop" onclick="if(event.target===this) closeModal()">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl p-6 relative" onclick="event.stopPropagation()">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-700 text-2xl">&times;</button>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="text-center text-gray-400 text-sm py-8 border-t border-gray-200/50 mt-8">
+        <p><i class="fas fa-graduation-cap mr-1"></i> Andaz Journal – Scopus & SINTA</p>
+        <p class="text-xs mt-1">Scopus: Elsevier, Wiley, Sage, Wolters Kluwer, Taylor & Francis, Emerald, Springer | SINTA: Jurnal Nasional Terakreditasi</p>
+    </footer>
+
+    <script>
+        // ============================================================
+        //  DATABASE SCOPUS (64 jurnal) dengan prioritas 4 publisher
+        //  Prioritas: Sage, Taylor & Francis, Wolters Kluwer (Lippincott), Emerald
+        // ============================================================
+        const PRIORITY_PUBLISHERS = ['Sage', 'Taylor & Francis', 'Lippincott', 'Emerald'];
+
+        const SCOPUS_DATA = [
+            // ========== ELSEVIER (13) ==========
+            { id: 1, title: "International Journal of Nursing Studies", publisher: "Elsevier", quartile: "Q1", sjr: 1.82,
+                h_index: 132, acceptance_rate: 18, open_access_type: "Hybrid", volumes_per_year: 1,
+                total_issues_per_year: 12, avg_articles_per_issue: 15,
+                scope_description: "Publishes original research and reviews on nursing, midwifery and health care.",
+                journal_url: "https://www.journals.elsevier.com/international-journal-of-nursing-studies",
+                submission_url: "https://www.editorialmanager.com/ijns" },
+            { id: 2, title: "Nurse Education Today", publisher: "Elsevier", quartile: "Q1", sjr: 1.21, h_index: 98,
+                acceptance_rate: 25, open_access_type: "Hybrid", volumes_per_year: 1, total_issues_per_year: 10,
+                avg_articles_per_issue: 20, scope_description: "International journal for nurse education.",
+                journal_url: "https://www.journals.elsevier.com/nurse-education-today",
+                submission_url: "https://www.editorialmanager.com/net" },
+            { id: 3, title: "Nursing Outlook", publisher: "Elsevier", quartile: "Q1", sjr: 0.79, h_index: 70,
+                acceptance_rate: 23, open_access_type: "Hybrid", volumes_per_year: 1, total_issues_per_year: 6,
+                avg_articles_per_issue: 18, scope_description: "Addresses nursing policy, education, and practice.",
+                journal_url: "https://www.journals.elsevier.com/nursing-outlook",
+                submission_url: "https://www.editorialmanager.com/ynso" },
+            { id: 4, title: "Journal of Professional Nursing", publisher: "Elsevier", quartile: "Q1", sjr: 0.73,
+                h_index: 65, acceptance_rate: 30, open_access_type: "Hybrid", volumes_per_year: 1,
+                total_issues_per_year: 6, avg_articles_per_issue: 16,
+                scope_description: "Focuses on nursing education, practice, and leadership.",
+                journal_url: "https://www.journals.elsevier.com/journal-of-professional-nursing",
+                submission_url: "https://www.editorialmanager.com/jpna" },
+            { id: 5, title: "Applied Nursing Research", publisher: "Elsevier", quartile: "Q2", sjr: 0.52, h_index: 55,
+                acceptance_rate: 40, open_access_type: "Hybrid", volumes_per_year: 1, total_issues_per_year: 4,
+                avg_articles_per_issue: 14, scope_description: "Translates nursing research into practice.",
+                journal_url: "https://www.journals.elsevier.com/applied-nursing-research",
+                submission_url: "https://www.editorialmanager.com/apnr" },
+            { id: 6, title: "Archives of Psychiatric Nursing", publisher: "Elsevier", quartile: "Q2", sjr: 0.48,
+                h_index: 50, acceptance_rate: 42, open_access_type: "Hybrid", volumes_per_year: 1,
+                total_issues_per_year: 6, avg_articles_per_issue: 12,
+                scope_description: "Covers psychiatric mental health nursing.",
+                journal_url: "https://www.journals.elsevier.com/archives-of-psychiatric-nursing",
+                submission_url: "https://www.editorialmanager.com/apnu" },
+            { id: 7, title: "Journal of Pediatric Nursing", publisher: "Elsevier", quartile: "Q2", sjr: 0.61, h_index: 58,
+                acceptance_rate: 35, open_access_type: "Hybrid", volumes_per_year: 1, total_issues_per_year: 6,
+                avg_articles_per_issue: 15, scope_description: "Dedicated to pediatric nursing practice and research.",
+                journal_url: "https://www.journals.elsevier.com/journal-of-pediatric-nursing",
+                submission_url: "https://www.editorialmanager.com/jpna" },
+            { id: 8, title: "Journal of Emergency Nursing", publisher: "Elsevier", quartile: "Q2", sjr: 0.44, h_index: 45,
+                acceptance_rate: 45, open_access_type: "Hybrid", volumes_per_year: 1, total_issues_per_year: 6,
+                avg_articles_per_issue: 14, scope_description: "Official journal of the Emergency Nurses Association.",
+                journal_url: "https://www.journals.elsevier.com/journal-of-emergency-nursing",
+                submission_url: "https://www.editorialmanager.com/jen" },
+            { id: 9, title: "Journal of Radiology Nursing", publisher: "Elsevier", quartile: "Q3", sjr: 0.29, h_index: 30,
+                acceptance_rate: 59, open_access_type: "Subscription", volumes_per_year: 1, total_issues_per_year: 4,
+                avg_articles_per_issue: 10, scope_description: "Radiology and imaging nursing.",
+                journal_url: "https://www.journals.elsevier.com/journal-of-radiology-nursing",
+                submission_url: "https://www.editorialmanager.com/jradnu" },
+            { id: 10, title: "Nursing Clinics of North America", publisher: "Elsevier", quartile: "Q3", sjr: 0.30,
+                h_index: 31, acceptance_rate: 56, open_access_type: "Subscription", volumes_per_year: 1,
+                total_issues_per_year: 4, avg_articles_per_issue: 12,
+                scope_description: "Clinical reviews in nursing.",
+                journal_url: "https://www.journals.elsevier.com/nursing-clinics-of-north-america",
+                submission_url: "https://www.editorialmanager.com/ycnur" },
+            { id: 11, title: "Journal of Vascular Nursing", publisher: "Elsevier", quartile: "Q3", sjr: 0.31,
+                h_index: 28, acceptance_rate: 55, open_access_type: "Subscription", volumes_per_year: 1,
+                total_issues_per_year: 4, avg_articles_per_issue: 8,
+                scope_description: "Vascular and endovascular nursing.",
+                journal_url: "https://www.journals.elsevier.com/journal-of-vascular-nursing",
+                submission_url: "https://www.editorialmanager.com/jvn" },
+            { id: 12, title: "Journal of PeriAnesthesia Nursing", publisher: "Elsevier", quartile: "Q3", sjr: 0.33,
+                h_index: 34, acceptance_rate: 50, open_access_type: "Subscription", volumes_per_year: 1,
+                total_issues_per_year: 6, avg_articles_per_issue: 10,
+                scope_description: "Perioperative and perianesthesia nursing.",
+                journal_url: "https://www.journals.elsevier.com/journal-of-perianesthesia-nursing",
+                submission_url: "https://www.editorialmanager.com/jopan" },
+            { id: 13, title: "Nurse Leader", publisher: "Elsevier", quartile: "Q3", sjr: 0.26, h_index: 22,
+                acceptance_rate: 62, open_access_type: "Subscription", volumes_per_year: 1, total_issues_per_year: 6,
+                avg_articles_per_issue: 8, scope_description: "Leadership in nursing administration.",
+                journal_url: "https://www.journals.elsevier.com/nurse-leader",
+                submission_url: "https://www.editorialmanager.com/nl" },
+
+            // ========== WILEY (11) ==========
+            { id: 14, title: "Journal of Advanced Nursing", publisher: "Wiley", quartile: "Q1", sjr: 1.03, h_index: 149,
+                acceptance_rate: 21, open_access_type: "Subscription", volumes_per_year: 1, total_issues_per_year: 12,
+                avg_articles_per_issue: 25,
+                scope_description: "Publishes research on all aspects of nursing.",
+                journal_url: "https://onlinelibrary.wiley.com/journal/13652648",
+                submission_url: "https://mc.manuscriptcentral.com/jan" },
+            { id: 15, title: "Journal of Clinical Nursing", publisher: "Wiley", quartile: "Q1", sjr: 0.98, h_index: 110,
+                acceptance_rate: 22, open_access_type: "Hybrid", volumes_per_year: 1, total_issues_per_year: 12,
+                avg_articles_per_issue: 22, scope_description: "Covers all aspects of clinical nursing research.",
+                journal_url: "https://onlinelibrary.wiley.com/journal/13652702",
+                submission_url: "https://mc.manuscriptcentral.com/jcn" },
+            { id: 16, title: "Worldviews on Evidence-Based Nursing", publisher: "Wiley", quartile: "Q1", sjr: 0.87,
+                h_index: 62, acceptance_rate: 24, open_access_type: "Hybrid", volumes_per_year: 1,
+                total_issues_per_year: 6, avg_articles_per_issue: 16,
+                scope_description: "Focuses on evidence-based practice in nursing.",
+                journal_url: "https://onlinelibrary.wiley.com/journal/17416787",
+                submission_url: "https://mc.manuscriptcentral.com/wvn" },
+            { id: 17, title: "Journal of Nursing Scholarship", publisher: "Wiley", quartile: "Q1", sjr: 0.95, h_index: 87,
+                acceptance_rate: 19, open_access_type: "Hybrid", volumes_per_year: 1, total_issues_per_year: 6,
+                avg_articles_per_issue: 18, scope_description: "Official journal of Sigma Theta Tau International.",
+                journal_url: "https://onlinelibrary.wiley.com/journal/15475069",
+                submission_url: "https://mc.manuscriptcentral.com/jnu" },
+            { id: 18, title: "Journal of Nursing Management", publisher: "Wiley", quartile: "Q1", sjr: 0.82, h_index: 75,
+                acceptance_rate: 26, open_access_type: "Hybrid", volumes_per_year: 1, total_issues_per_year: 8,
+                avg_articles_per_issue: 14, scope_description: "Addresses nursing leadership and management.",
+                journal_url: "https://onlinelibrary.wiley.com/journal/13652834",
+                submission_url: "https://mc.manuscriptcentral.com/jonm" },
+            { id: 19, title: "Nursing Philosophy", publisher: "Wiley", quartile: "Q2", sjr: 0.42, h_index: 40,
+                acceptance_rate: 50, open_access_type: "Hybrid", volumes_per_year: 1, total_issues_per_year: 4,
+                avg_articles_per_issue: 10, scope_description: "Explores philosophical aspects of nursing.",
+                journal_url: "https://onlinelibrary.wiley.com/journal/1466769x",
+                submission_url: "https://mc.manuscriptcentral.com/nup" },
+            { id: 20, title: "Nursing Inquiry", publisher: "Wiley", quartile: "Q2", sjr: 0.45, h_index: 48,
+                acceptance_rate: 48, open_access_type: "Hybrid", volumes_per_year: 1, total_issues_per_year: 4,
+                avg_articles_per_issue: 11, scope_description: "Critical and poststructural perspectives in nursing.",
+                journal_url: "https://onlinelibrary.wiley.com/journal/14401800",
+                submission_url: "https://mc.manuscriptcentral.com/nin" },
+            { id: 21, title: "Journal of the American Association of Nurse Practitioners", publisher: "Wiley",
+                quartile: "Q3", sjr: 0.34, h_index: 36, acceptance_rate: 53, open_access_type: "Hybrid",
+                volumes_per_year: 1, total_issues_per_year: 12, avg_articles_per_issue: 12,
+                scope_description: "Nurse practitioner practice and research.",
+                journal_url: "https://onlinelibrary.wiley.com/journal/17458049",
+                submission_url: "https://mc.manuscriptcentral.com/jaanp" },
+            { id: 22, title: "Journal of Renal Care", publisher: "Wiley", quartile: "Q3", sjr: 0.30, h_index: 25,
+                acceptance_rate: 58, open_access_type: "Hybrid", volumes_per_year: 1, total_issues_per_year: 4,
+                avg_articles_per_issue: 10, scope_description: "Nephrology and renal nursing.",
+                journal_url: "https://onlinelibrary.wiley.com/journal/17556686",
+                submission_url: "https://mc.manuscriptcentral.com/jrc" },
+            { id: 23, title: "International Journal of Older People Nursing", publisher: "Wiley", quartile: "Q3",
+                sjr: 0.28, h_index: 26, acceptance_rate: 60, open_access_type: "Hybrid", volumes_per_year: 1,
+                total_issues_per_year: 4, avg_articles_per_issue: 10,
+                scope_description: "Gerontological nursing and care.",
+                journal_url: "https://onlinelibrary.wiley.com/journal/17483743",
+                submission_url: "https://mc.manuscriptcentral.com/opn" },
+            { id: 24, title: "Journal of Psychiatric and Mental Health Nursing", publisher: "Wiley", quartile: "Q2",
+                sjr: 0.55, h_index: 52, acceptance_rate: 38, open_access_type: "Hybrid", volumes_per_year: 1,
+                total_issues_per_year: 6, avg_articles_per_issue: 14,
+                scope_description: "Psychiatric and mental health nursing.",
+                journal_url: "https://onlinelibrary.wiley.com/journal/13652850",
+                submission_url: "https://mc.manuscriptcentral.com/jpm" },
+
+            // ========== SAGE (13) ========== (PRIORITAS)
+            { id: 25, title: "Journal of Family Nursing", publisher: "Sage", quartile: "Q1", sjr: 0.88, h_index: 58,
+                acceptance_rate: 22, open_access_type: "Subscription", volumes_per_year: 1, total_issues_per_year: 4,
+                avg_articles_per_issue: 12, scope_description: "Focuses on family nursing research and practice.",
+                journal_url: "https://journals.sagepub.com/home/jfn",
+                submission_url: "https://mc.manuscriptcentral.com/jfn" },
+            { id: 26, title: "Journal of Transcultural Nursing", publisher: "Sage", quartile: "Q2", sjr: 0.56, h_index: 52,
+                acceptance_rate: 36, open_access_type: "Subscription", volumes_per_year: 1, total_issues_per_year: 6,
+                avg_articles_per_issue: 13, scope_description: "Covers cultural competence in nursing.",
+                journal_url: "https://journals.sagepub.com/home/tcn",
+                submission_url: "https://mc.manuscriptcentral.com/tcn" },
+            { id: 27, title: "Clinical Nursing Research", publisher: "Sage", quartile: "Q2", sjr: 0.51, h_index: 49,
+                acceptance_rate: 39, open_access_type: "Subscription", volumes_per_year: 1, total_issues_per_year: 8,
+                avg_articles_per_issue: 14, scope_description: "Translates research into clinical practice.",
+                journal_url: "https://journals.sagepub.com/home/cnr",
+                submission_url: "https://mc.manuscriptcentral.com/cnr" },
+            { id: 28, title: "Western Journal of Nursing Research", publisher: "Sage", quartile: "Q2", sjr: 0.47,
+                h_index: 46, acceptance_rate: 43, open_access_type: "Subscription", volumes_per_year: 1,
+                total_issues_per_year: 10, avg_articles_per_issue: 14,
+                scope_description: "Wide range of nursing research topics.",
+                journal_url: "https://journals.sagepub.com/home/wjn",
+                submission_url: "https://mc.manuscriptcentral.com/wjnr" },
+            { id: 29, title: "Journal of the American Psychiatric Nurses Association", publisher: "Sage", quartile: "Q2",
+                sjr: 0.46, h_index: 42, acceptance_rate: 44, open_access_type: "Subscription", volumes_per_year: 1,
+                total_issues_per_year: 6, avg_articles_per_issue: 12,
+                scope_description: "Psychiatric mental health nursing.",
+                journal_url: "https://journals.sagepub.com/home/apn",
+                submission_url: "https://mc.manuscriptcentral.com/apna" },
+            { id: 30, title: "Journal of Nursing Care Quality", publisher: "Sage", quartile: "Q2", sjr: 0.58,
+                h_index: 47, acceptance_rate: 34, open_access_type: "Subscription", volumes_per_year: 1,
+                total_issues_per_year: 4, avg_articles_per_issue: 10,
+                scope_description: "Quality improvement in nursing practice.",
+                journal_url: "https://journals.sagepub.com/home/ncq",
+                submission_url: "https://mc.manuscriptcentral.com/jncq" },
+            { id: 31, title: "Journal of Hospice & Palliative Nursing", publisher: "Sage", quartile: "Q3", sjr: 0.41,
+                h_index: 35, acceptance_rate: 48, open_access_type: "Subscription", volumes_per_year: 1,
+                total_issues_per_year: 6, avg_articles_per_issue: 10,
+                scope_description: "Hospice and palliative care nursing.",
+                journal_url: "https://journals.sagepub.com/home/jhn",
+                submission_url: "https://mc.manuscriptcentral.com/jhpn" },
+            { id: 32, title: "Journal of Pediatric Oncology Nursing", publisher: "Sage", quartile: "Q2", sjr: 0.54,
+                h_index: 40, acceptance_rate: 37, open_access_type: "Subscription", volumes_per_year: 1,
+                total_issues_per_year: 6, avg_articles_per_issue: 10,
+                scope_description: "Pediatric oncology nursing.",
+                journal_url: "https://journals.sagepub.com/home/jpo",
+                submission_url: "https://mc.manuscriptcentral.com/jpon" },
+            { id: 33, title: "Nursing Science Quarterly", publisher: "Sage", quartile: "Q2", sjr: 0.43, h_index: 38,
+                acceptance_rate: 46, open_access_type: "Subscription", volumes_per_year: 1, total_issues_per_year: 4,
+                avg_articles_per_issue: 10, scope_description: "Nursing theory and philosophy.",
+                journal_url: "https://journals.sagepub.com/home/nsq",
+                submission_url: "https://mc.manuscriptcentral.com/nsq" },
+            { id: 34, title: "Journal of the Association of Nurses in AIDS Care", publisher: "Sage", quartile: "Q3",
+                sjr: 0.33, h_index: 30, acceptance_rate: 55, open_access_type: "Subscription", volumes_per_year: 1,
+                total_issues_per_year: 6, avg_articles_per_issue: 10,
+                scope_description: "HIV/AIDS nursing care.",
+                journal_url: "https://journals.sagepub.com/home/jan",
+                submission_url: "https://mc.manuscriptcentral.com/janac" },
+            { id: 35, title: "Journal of School Nursing", publisher: "Sage", quartile: "Q3", sjr: 0.35, h_index: 30,
+                acceptance_rate: 52, open_access_type: "Subscription", volumes_per_year: 1, total_issues_per_year: 6,
+                avg_articles_per_issue: 10, scope_description: "School nursing practice.",
+                journal_url: "https://journals.sagepub.com/home/jsn",
+                submission_url: "https://mc.manuscriptcentral.com/jsn" },
+            { id: 36, title: "Policy, Politics, & Nursing Practice", publisher: "Sage", quartile: "Q3", sjr: 0.32,
+                h_index: 28, acceptance_rate: 58, open_access_type: "Subscription", volumes_per_year: 1,
+                total_issues_per_year: 4, avg_articles_per_issue: 10,
+                scope_description: "Nursing policy and politics.",
+                journal_url: "https://journals.sagepub.com/home/ppn",
+                submission_url: "https://mc.manuscriptcentral.com/ppnp" },
+            { id: 37, title: "Creative Nursing", publisher: "Sage", quartile: "Q4", sjr: 0.15, h_index: 10,
+                acceptance_rate: 75, open_access_type: "Subscription", volumes_per_year: 1, total_issues_per_year: 4,
+                avg_articles_per_issue: 8, scope_description: "Innovative nursing practice and education.",
+                journal_url: "https://journals.sagepub.com/home/crn",
+                submission_url: "https://mc.manuscriptcentral.com/crn" },
+
+            // ========== WOLTERS KLUWER (Lippincott) (13) ========== (PRIORITAS)
+            { id: 38, title: "Nursing Research", publisher: "Lippincott", quartile: "Q1", sjr: 1.12, h_index: 100,
+                acceptance_rate: 20, open_access_type: "Subscription", volumes_per_year: 1, total_issues_per_year: 6,
+                avg_articles_per_issue: 12, scope_description: "Original research in nursing and health care.",
+                journal_url: "https://journals.lww.com/nursingresearchonline",
+                submission_url: "https://www.editorialmanager.com/nres" },
+            { id: 39, title: "Nurse Educator", publisher: "Lippincott", quartile: "Q1", sjr: 0.68, h_index: 60,
+                acceptance_rate: 32, open_access_type: "Subscription", volumes_per_year: 1, total_issues_per_year: 6,
+                avg_articles_per_issue: 14, scope_description: "Nursing education practice and innovation.",
+                journal_url: "https://journals.lww.com/nurseeducatoronline",
+                submission_url: "https://www.editorialmanager.com/ne" },
+            { id: 40, title: "Journal of Gerontological Nursing", publisher: "Lippincott", quartile: "Q2", sjr: 0.55,
+                h_index: 53, acceptance_rate: 38, open_access_type: "Subscription", volumes_per_year: 1,
+                total_issues_per_year: 12, avg_articles_per_issue: 8,
+                scope_description: "Gerontological nursing practice and research.",
+                journal_url: "https://journals.lww.com/jgnonline",
+                submission_url: "https://www.editorialmanager.com/jgn" },
+            { id: 41, title: "Journal of Nursing Education", publisher: "Lippincott", quartile: "Q2", sjr: 0.49, h_index: 47,
+                acceptance_rate: 41, open_access_type: "Subscription", volumes_per_year: 1, total_issues_per_year: 12,
+                avg_articles_per_issue: 10, scope_description: "Research and innovation in nursing education.",
+                journal_url: "https://journals.lww.com/jneonline",
+                submission_url: "https://www.editorialmanager.com/jne" },
+            { id: 42, title: "Journal of Continuing Education in Nursing", publisher: "Lippincott", quartile: "Q3", sjr: 0.38,
+                h_index: 38, acceptance_rate: 52, open_access_type: "Subscription", volumes_per_year: 1,
+                total_issues_per_year: 12, avg_articles_per_issue: 8,
+                scope_description: "Continuing education for nurses.",
+                journal_url: "https://journals.lww.com/jcenonline",
+                submission_url: "https://www.editorialmanager.com/jcen" },
+            { id: 43, title: "Journal of Perinatal & Neonatal Nursing", publisher: "Lippincott", quartile: "Q3", sjr: 0.33,
+                h_index: 35, acceptance_rate: 58, open_access_type: "Subscription", volumes_per_year: 1,
+                total_issues_per_year: 4, avg_articles_per_issue: 10,
+                scope_description: "Perinatal and neonatal nursing.",
+                journal_url: "https://journals.lww.com/jpnnonline",
+                submission_url: "https://www.editorialmanager.com/jpnn" },
+            { id: 44, title: "Home Healthcare Now", publisher: "Lippincott", quartile: "Q3", sjr: 0.28, h_index: 28,
+                acceptance_rate: 62, open_access_type: "Subscription", volumes_per_year: 1, total_issues_per_year: 10,
+                avg_articles_per_issue: 8, scope_description: "Home health care nursing.",
+                journal_url: "https://journals.lww.com/homehealthcarenurseonline",
+                submission_url: "https://www.editorialmanager.com/hhn" },
+            { id: 45, title: "Nursing", publisher: "Lippincott", quartile: "Q3", sjr: 0.25, h_index: 25,
+                acceptance_rate: 65, open_access_type: "Subscription", volumes_per_year: 1, total_issues_per_year: 12,
+                avg_articles_per_issue: 12, scope_description: "General nursing practice journal.",
+                journal_url: "https://journals.lww.com/nursing",
+                submission_url: "https://www.editorialmanager.com/nursing" },
+            { id: 46, title: "AJN: American Journal of Nursing", publisher: "Lippincott", quartile: "Q3", sjr: 0.31,
+                h_index: 32, acceptance_rate: 60, open_access_type: "Subscription", volumes_per_year: 1,
+                total_issues_per_year: 12, avg_articles_per_issue: 14,
+                scope_description: "General nursing practice and policy.",
+                journal_url: "https://journals.lww.com/ajnonline",
+                submission_url: "https://www.editorialmanager.com/ajn" },
+            { id: 47, title: "Journal of Infusion Nursing", publisher: "Lippincott", quartile: "Q3", sjr: 0.27, h_index: 27,
+                acceptance_rate: 63, open_access_type: "Subscription", volumes_per_year: 1, total_issues_per_year: 6,
+                avg_articles_per_issue: 10, scope_description: "Infusion therapy nursing.",
+                journal_url: "https://journals.lww.com/journalofinfusionnursing",
+                submission_url: "https://www.editorialmanager.com/jinf" },
+            { id: 48, title: "Nursing Management", publisher: "Lippincott", quartile: "Q3", sjr: 0.23, h_index: 22,
+                acceptance_rate: 68, open_access_type: "Subscription", volumes_per_year: 1, total_issues_per_year: 12,
+                avg_articles_per_issue: 8, scope_description: "Nursing leadership and management.",
+                journal_url: "https://journals.lww.com/nursingmanagement",
+                submission_url: "https://www.editorialmanager.com/nmg" },
+            { id: 49, title: "Advances in Neonatal Care", publisher: "Lippincott", quartile: "Q4", sjr: 0.20, h_index: 18,
+                acceptance_rate: 70, open_access_type: "Subscription", volumes_per_year: 1, total_issues_per_year: 6,
+                avg_articles_per_issue: 8, scope_description: "Neonatal nursing research.",
+                journal_url: "https://journals.lww.com/advancesinneonatalcare",
+                submission_url: "https://www.editorialmanager.com/anc" },
+            { id: 50, title: "MCN: The American Journal of Maternal/Child Nursing", publisher: "Lippincott", quartile: "Q4",
+                sjr: 0.19, h_index: 17, acceptance_rate: 71, open_access_type: "Subscription", volumes_per_year: 1,
+                total_issues_per_year: 6, avg_articles_per_issue: 8,
+                scope_description: "Maternal and child health nursing.",
+                journal_url: "https://journals.lww.com/mcnjournal",
+                submission_url: "https://www.editorialmanager.com/mcn" },
+
+            // ========== TAYLOR & FRANCIS (6) ========== (PRIORITAS)
+            { id: 51, title: "Issues in Mental Health Nursing", publisher: "Taylor & Francis", quartile: "Q2", sjr: 0.53,
+                h_index: 54, acceptance_rate: 37, open_access_type: "Hybrid", volumes_per_year: 1,
+                total_issues_per_year: 12, avg_articles_per_issue: 10,
+                scope_description: "Psychiatric and mental health nursing.",
+                journal_url: "https://www.tandfonline.com/toc/imhn20/current",
+                submission_url: "https://mc.manuscriptcentral.com/imhn" },
+            { id: 52, title: "Contemporary Nurse", publisher: "Taylor & Francis", quartile: "Q2", sjr: 0.48,
+                h_index: 35, acceptance_rate: 45, open_access_type: "Hybrid", volumes_per_year: 1,
+                total_issues_per_year: 3, avg_articles_per_issue: 12,
+                scope_description: "Nursing and midwifery in the Asia-Pacific region.",
+                journal_url: "https://www.tandfonline.com/toc/rcnj20",
+                submission_url: "https://mc.manuscriptcentral.com/cnur" },
+            { id: 53, title: "Nordic Journal of Nursing Research", publisher: "Taylor & Francis", quartile: "Q3",
+                sjr: 0.29, h_index: 22, acceptance_rate: 62, open_access_type: "Hybrid", volumes_per_year: 1,
+                total_issues_per_year: 4, avg_articles_per_issue: 10,
+                scope_description: "Nursing research in the Nordic countries.",
+                journal_url: "https://www.tandfonline.com/toc/jnsr20",
+                submission_url: "https://mc.manuscriptcentral.com/njnr" },
+            { id: 54, title: "Journal of Research in Nursing", publisher: "Taylor & Francis", quartile: "Q2", sjr: 0.50,
+                h_index: 30, acceptance_rate: 42, open_access_type: "Hybrid", volumes_per_year: 1,
+                total_issues_per_year: 6, avg_articles_per_issue: 12,
+                scope_description: "Research across all nursing fields.",
+                journal_url: "https://www.tandfonline.com/toc/rjrn20",
+                submission_url: "https://mc.manuscriptcentral.com/jrn" },
+            { id: 55, title: "International Journal of Palliative Nursing", publisher: "Taylor & Francis", quartile: "Q3",
+                sjr: 0.31, h_index: 28, acceptance_rate: 58, open_access_type: "Hybrid", volumes_per_year: 1,
+                total_issues_per_year: 10, avg_articles_per_issue: 8,
+                scope_description: "Palliative and end-of-life nursing.",
+                journal_url: "https://www.tandfonline.com/toc/ijpn20",
+                submission_url: "https://mc.manuscriptcentral.com/ijpn" },
+            { id: 56, title: "Journal of Mental Health", publisher: "Taylor & Francis", quartile: "Q2", sjr: 0.62,
+                h_index: 55, acceptance_rate: 35, open_access_type: "Hybrid", volumes_per_year: 1,
+                total_issues_per_year: 6, avg_articles_per_issue: 14,
+                scope_description: "Mental health research and practice, including nursing.",
+                journal_url: "https://www.tandfonline.com/toc/ijmh20",
+                submission_url: "https://mc.manuscriptcentral.com/jmh" },
+
+            // ========== EMERALD (6) ========== (PRIORITAS)
+            { id: 57, title: "Journal of Health Organization and Management", publisher: "Emerald", quartile: "Q2",
+                sjr: 0.50, h_index: 50, acceptance_rate: 40, open_access_type: "Hybrid", volumes_per_year: 1,
+                total_issues_per_year: 6, avg_articles_per_issue: 12,
+                scope_description: "Health care management and organization.",
+                journal_url: "https://www.emerald.com/insight/publication/issn/1477-7266",
+                submission_url: "https://mc.manuscriptcentral.com/jhom" },
+            { id: 58, title: "Leadership in Health Services", publisher: "Emerald", quartile: "Q3", sjr: 0.36, h_index: 32,
+                acceptance_rate: 54, open_access_type: "Hybrid", volumes_per_year: 1, total_issues_per_year: 4,
+                avg_articles_per_issue: 10, scope_description: "Health care leadership.",
+                journal_url: "https://www.emerald.com/insight/publication/issn/1751-1879",
+                submission_url: "https://mc.manuscriptcentral.com/lhs" },
+            { id: 59, title: "International Journal of Health Care Quality Assurance", publisher: "Emerald", quartile: "Q3",
+                sjr: 0.32, h_index: 30, acceptance_rate: 56, open_access_type: "Hybrid", volumes_per_year: 1,
+                total_issues_per_year: 8, avg_articles_per_issue: 10,
+                scope_description: "Quality assurance in health care.",
+                journal_url: "https://www.emerald.com/insight/publication/issn/0952-6862",
+                submission_url: "https://mc.manuscriptcentral.com/ijhcqa" },
+            { id: 60, title: "Journal of Integrated Care", publisher: "Emerald", quartile: "Q3", sjr: 0.30, h_index: 25,
+                acceptance_rate: 60, open_access_type: "Hybrid", volumes_per_year: 1, total_issues_per_year: 6,
+                avg_articles_per_issue: 8, scope_description: "Integrated health and social care.",
+                journal_url: "https://www.emerald.com/insight/publication/issn/1476-9018",
+                submission_url: "https://mc.manuscriptcentral.com/jic" },
+            { id: 61, title: "Quality in Ageing and Older Adults", publisher: "Emerald", quartile: "Q3", sjr: 0.27,
+                h_index: 22, acceptance_rate: 64, open_access_type: "Hybrid", volumes_per_year: 1,
+                total_issues_per_year: 4, avg_articles_per_issue: 8,
+                scope_description: "Aging and older adult care.",
+                journal_url: "https://www.emerald.com/insight/publication/issn/1471-7794",
+                submission_url: "https://mc.manuscriptcentral.com/qaoa" },
+            { id: 62, title: "Working with Older People", publisher: "Emerald", quartile: "Q4", sjr: 0.18, h_index: 15,
+                acceptance_rate: 72, open_access_type: "Hybrid", volumes_per_year: 1, total_issues_per_year: 4,
+                avg_articles_per_issue: 8, scope_description: "Care and support for older people.",
+                journal_url: "https://www.emerald.com/insight/publication/issn/1366-3666",
+                submission_url: "https://mc.manuscriptcentral.com/wwop" },
+
+            // ========== SPRINGER (2) ==========
+            { id: 63, title: "BMC Nursing", publisher: "Springer", quartile: "Q1", sjr: 0.91, h_index: 60,
+                acceptance_rate: 29, open_access_type: "Open Access", volumes_per_year: 1, total_issues_per_year: 1,
+                avg_articles_per_issue: 120, scope_description: "Open access nursing research across all topics.",
+                journal_url: "https://bmcnurs.biomedcentral.com",
+                submission_url: "https://www.editorialmanager.com/bmcn" },
+            { id: 64, title: "Journal of Nursing and Healthcare", publisher: "Springer", quartile: "Q4", sjr: 0.14,
+                h_index: 10, acceptance_rate: 79, open_access_type: "Open Access", volumes_per_year: 1,
+                total_issues_per_year: 1, avg_articles_per_issue: 40,
+                scope_description: "Open access nursing and healthcare.",
+                journal_url: "https://jnh.springeropen.com",
+                submission_url: "https://www.editorialmanager.com/jnh" }
+        ];
+
+        // ============================================================
+        //  DATABASE SINTA (30+ jurnal nasional terakreditasi)
+        // ============================================================
+        const SINTA_DATA = [
+            { id: 101, title: "Jurnal Keperawatan Indonesia", publisher: "FIK UI", rank: "S1", accreditation: "A",
+                acceptance_rate: 25, open_access_type: "Open Access", scope_description: "Publikasi hasil penelitian keperawatan dan ilmu kesehatan terkait.",
+                journal_url: "https://jki.ui.ac.id", submission_url: "https://jki.ui.ac.id/index.php/jki/about/submissions" },
+            { id: 102, title: "Jurnal Ners", publisher: "Universitas Airlangga", rank: "S1", accreditation: "A",
+                acceptance_rate: 28, open_access_type: "Open Access", scope_description: "Keperawatan klinis, komunitas, dan pendidikan keperawatan.",
+                journal_url: "https://e-journal.unair.ac.id/JNERS", submission_url: "https://e-journal.unair.ac.id/JNERS/about/submissions" },
+            { id: 103, title: "Jurnal Keperawatan Padjadjaran", publisher: "Unpad", rank: "S2", accreditation: "A",
+                acceptance_rate: 30, open_access_type: "Open Access", scope_description: "Keperawatan medikal bedah, maternitas, anak, dan jiwa.",
+                journal_url: "https://jkp.fkep.unpad.ac.id", submission_url: "https://jkp.fkep.unpad.ac.id/index.php/jkp/about/submissions" },
+            { id: 104, title: "Jurnal Keperawatan Soedirman", publisher: "Unsoed", rank: "S2", accreditation: "B",
+                acceptance_rate: 35, open_access_type: "Open Access", scope_description: "Keperawatan dan kesehatan masyarakat.",
+                journal_url: "https://jks.fikes.unsoed.ac.id", submission_url: "https://jks.fikes.unsoed.ac.id/index.php/jks/about/submissions" },
+            { id: 105, title: "Jurnal Ilmu Keperawatan", publisher: "UB", rank: "S2", accreditation: "A",
+                acceptance_rate: 32, open_access_type: "Open Access", scope_description: "Keperawatan berbasis bukti dan inovasi.",
+                journal_url: "https://jik.ub.ac.id", submission_url: "https://jik.ub.ac.id/index.php/jik/about/submissions" },
+            { id: 106, title: "Journal of Nursing Practice", publisher: "STIKES Hang Tuah", rank: "S2", accreditation: "B",
+                acceptance_rate: 38, open_access_type: "Open Access", scope_description: "Praktik keperawatan dan asuhan klinis.",
+                journal_url: "https://journal.stikeshangtuah-sby.ac.id", submission_url: "https://journal.stikeshangtuah-sby.ac.id/index.php/JNP/about/submissions" },
+            { id: 107, title: "Jurnal Keperawatan Muhammadiyah", publisher: "UMJ", rank: "S2", accreditation: "B",
+                acceptance_rate: 40, open_access_type: "Open Access", scope_description: "Keperawatan dan kesehatan Islami.",
+                journal_url: "https://jurnal.umj.ac.id/index.php/jkm", submission_url: "https://jurnal.umj.ac.id/index.php/jkm/about/submissions" },
+            { id: 108, title: "Jurnal Kesehatan", publisher: "Poltekkes Kemenkes", rank: "S2", accreditation: "B",
+                acceptance_rate: 42, open_access_type: "Open Access", scope_description: "Kesehatan dan keperawatan berbasis komunitas.",
+                journal_url: "https://ejurnal.poltekkes-tjk.ac.id", submission_url: "https://ejurnal.poltekkes-tjk.ac.id/index.php/JK/about/submissions" },
+            { id: 109, title: "Jurnal Endurance", publisher: "Uni Riau", rank: "S3", accreditation: "B",
+                acceptance_rate: 45, open_access_type: "Open Access", scope_description: "Keperawatan darurat dan bencana.",
+                journal_url: "https://ejournal.unri.ac.id/index.php/JE", submission_url: "https://ejournal.unri.ac.id/index.php/JE/about/submissions" },
+            { id: 110, title: "Jurnal Keperawatan Bina Sehat", publisher: "Poltekkes Malang", rank: "S3", accreditation: "C",
+                acceptance_rate: 48, open_access_type: "Open Access", scope_description: "Keperawatan dan kesehatan reproduksi.",
+                journal_url: "https://jurnal.poltekkes-malang.ac.id", submission_url: "https://jurnal.poltekkes-malang.ac.id/index.php/jkbs/about/submissions" },
+            { id: 111, title: "Jurnal Keperawatan Suaka Insan", publisher: "STIKES Suaka Insan", rank: "S3", accreditation: "C",
+                acceptance_rate: 50, open_access_type: "Open Access", scope_description: "Keperawatan dan asuhan pasien.",
+                journal_url: "https://jurnal.stikes-suakainsan.ac.id", submission_url: "https://jurnal.stikes-suakainsan.ac.id/index.php/jksi/about/submissions" },
+            { id: 112, title: "Jurnal Akademika Baiturrahim", publisher: "STIKES Baiturrahim", rank: "S3", accreditation: "C",
+                acceptance_rate: 52, open_access_type: "Open Access", scope_description: "Keperawatan dan ilmu kesehatan.",
+                journal_url: "https://jurnal.stikes-baiturrahim.ac.id", submission_url: "https://jurnal.stikes-baiturrahim.ac.id/index.php/jab/about/submissions" },
+            { id: 113, title: "Jurnal Kesehatan Medika", publisher: "Poltekkes Denpasar", rank: "S3", accreditation: "B",
+                acceptance_rate: 47, open_access_type: "Open Access", scope_description: "Kesehatan dan keperawatan tropis.",
+                journal_url: "https://ejournal.poltekkes-denpasar.ac.id", submission_url: "https://ejournal.poltekkes-denpasar.ac.id/index.php/JKM/about/submissions" },
+            { id: 114, title: "Jurnal Ilmiah Keperawatan", publisher: "STIKES Cendekia", rank: "S3", accreditation: "C",
+                acceptance_rate: 55, open_access_type: "Open Access", scope_description: "Keperawatan dan terapi komplementer.",
+                journal_url: "https://jurnal.stikescendekia.ac.id", submission_url: "https://jurnal.stikescendekia.ac.id/index.php/jik/about/submissions" },
+            { id: 115, title: "Jurnal Kesehatan Komunitas", publisher: "Universitas Andalas", rank: "S4", accreditation: "B",
+                acceptance_rate: 50, open_access_type: "Open Access", scope_description: "Kesehatan masyarakat dan keperawatan komunitas.",
+                journal_url: "https://jurnal.fkm.unand.ac.id", submission_url: "https://jurnal.fkm.unand.ac.id/index.php/jkk/about/submissions" },
+            { id: 116, title: "Jurnal Kesehatan Indonesia", publisher: "Poltekkes Surabaya", rank: "S4", accreditation: "B",
+                acceptance_rate: 52, open_access_type: "Open Access", scope_description: "Kesehatan dan keperawatan Indonesia.",
+                journal_url: "https://ejurnal.poltekkes-sby.ac.id", submission_url: "https://ejurnal.poltekkes-sby.ac.id/index.php/JKI/about/submissions" },
+            { id: 117, title: "Jurnal Keperawatan dan Kesehatan", publisher: "STIKES Insan", rank: "S4", accreditation: "C",
+                acceptance_rate: 56, open_access_type: "Open Access", scope_description: "Keperawatan dan kesehatan holistik.",
+                journal_url: "https://jurnal.stikesinsan.ac.id", submission_url: "https://jurnal.stikesinsan.ac.id/index.php/jkk/about/submissions" },
+            { id: 118, title: "Jurnal Kesehatan Global", publisher: "Univ. Hasanuddin", rank: "S4", accreditation: "B",
+                acceptance_rate: 48, open_access_type: "Open Access", scope_description: "Isu kesehatan global dan keperawatan internasional.",
+                journal_url: "https://journal.unhas.ac.id", submission_url: "https://journal.unhas.ac.id/index.php/jkg/about/submissions" },
+            { id: 119, title: "Jurnal Keperawatan Vokasi", publisher: "Poltekkes Jakarta", rank: "S4", accreditation: "C",
+                acceptance_rate: 58, open_access_type: "Open Access", scope_description: "Keperawatan vokasi dan praktik klinis.",
+                journal_url: "https://jurnal.poltekkes-jkt.ac.id", submission_url: "https://jurnal.poltekkes-jkt.ac.id/index.php/jkv/about/submissions" },
+            { id: 120, title: "Jurnal Ilmu Kesehatan", publisher: "Univ. Muhammadiyah", rank: "S5", accreditation: "C",
+                acceptance_rate: 60, open_access_type: "Open Access", scope_description: "Ilmu kesehatan dan keperawatan.",
+                journal_url: "https://jurnal.umy.ac.id", submission_url: "https://jurnal.umy.ac.id/index.php/jik/about/submissions" },
+            { id: 121, title: "Jurnal Keperawatan Terapan", publisher: "STIKES Fajar", rank: "S5", accreditation: "C",
+                acceptance_rate: 62, open_access_type: "Open Access", scope_description: "Aplikasi keperawatan dalam praktik.",
+                journal_url: "https://jurnal.stikesfajar.ac.id", submission_url: "https://jurnal.stikesfajar.ac.id/index.php/jkt/about/submissions" },
+            { id: 122, title: "Jurnal Kesehatan Masyarakat", publisher: "Unnes", rank: "S5", accreditation: "B",
+                acceptance_rate: 55, open_access_type: "Open Access", scope_description: "Kesehatan masyarakat dan keperawatan.",
+                journal_url: "https://journal.unnes.ac.id", submission_url: "https://journal.unnes.ac.id/index.php/jkm/about/submissions" },
+            { id: 123, title: "Jurnal Keperawatan dan Kesehatan", publisher: "Poltekkes Banjarmasin", rank: "S5", accreditation: "C",
+                acceptance_rate: 64, open_access_type: "Open Access", scope_description: "Keperawatan dan kesehatan Kalimantan.",
+                journal_url: "https://jurnal.poltekkes-banjarmasin.ac.id", submission_url: "https://jurnal.poltekkes-banjarmasin.ac.id/index.php/jkk/about/submissions" },
+            { id: 124, title: "Jurnal Kesehatan Prima", publisher: "STIKES Prima", rank: "S6", accreditation: "C",
+                acceptance_rate: 68, open_access_type: "Open Access", scope_description: "Kesehatan dan keperawatan dasar.",
+                journal_url: "https://jurnal.stikesprima.ac.id", submission_url: "https://jurnal.stikesprima.ac.id/index.php/jkp/about/submissions" },
+            { id: 125, title: "Jurnal Keperawatan Sains", publisher: "Poltekkes Gorontalo", rank: "S6", accreditation: "C",
+                acceptance_rate: 70, open_access_type: "Open Access", scope_description: "Ilmu keperawatan dan sains.",
+                journal_url: "https://jurnal.poltekkes-gorontalo.ac.id", submission_url: "https://jurnal.poltekkes-gorontalo.ac.id/index.php/jks/about/submissions" },
+            { id: 126, title: "Jurnal Kesehatan dan Olahraga", publisher: "Univ. Negeri Surabaya", rank: "S6", accreditation: "C",
+                acceptance_rate: 72, open_access_type: "Open Access", scope_description: "Kesehatan dan aktivitas fisik.",
+                journal_url: "https://journal.unesa.ac.id", submission_url: "https://journal.unesa.ac.id/index.php/jko/about/submissions" },
+            { id: 127, title: "Jurnal Keperawatan dan Kebugaran", publisher: "STIKES Karya", rank: "S6", accreditation: "C",
+                acceptance_rate: 74, open_access_type: "Open Access", scope_description: "Keperawatan dan kebugaran.",
+                journal_url: "https://jurnal.stkeskarya.ac.id", submission_url: "https://jurnal.stkeskarya.ac.id/index.php/jkk/about/submissions" }
+        ];
+
+        // ============================================================
+        //  STATE SCOPUS
+        // ============================================================
+        let currentResultsScopus = [];
+        let activeFiltersScopus = { quartile: [], access: [] };
+
+        // ============================================================
+        //  STATE SINTA
+        // ============================================================
+        let currentResultsSinta = [];
+        let activeFiltersSinta = { rank: [] };
+
+        // ============================================================
+        //  TAB SWITCH
+        // ============================================================
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active', 'bg-blue-800', 'text-white'));
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.add('bg-gray-200', 'text-gray-700'));
+
+            if (tab === 'scopus') {
+                document.getElementById('scopusTab').classList.remove('hidden');
+                document.getElementById('tabScopus').classList.add('active', 'bg-blue-800', 'text-white');
+                document.getElementById('tabScopus').classList.remove('bg-gray-200', 'text-gray-700');
+            } else {
+                document.getElementById('sintaTab').classList.remove('hidden');
+                document.getElementById('tabSinta').classList.add('active', 'bg-blue-800', 'text-white');
+                document.getElementById('tabSinta').classList.remove('bg-gray-200', 'text-gray-700');
+            }
+        }
+
+        // ============================================================
+        //  FUNGSI SCOPUS
+        // ============================================================
+        document.getElementById('totalScopus').textContent = SCOPUS_DATA.length;
+        document.getElementById('totalScopus2').textContent = SCOPUS_DATA.length;
+
+        function toggleFilterScopus(type, btn) {
+            const value = btn.dataset.value;
+            const filterArray = activeFiltersScopus[type];
+            const index = filterArray.indexOf(value);
+            if (index > -1) {
+                filterArray.splice(index, 1);
+                btn.classList.remove('active');
+                btn.classList.add('bg-gray-200', 'text-gray-700');
+                btn.classList.remove('bg-blue-800', 'text-white');
+            } else {
+                filterArray.push(value);
+                btn.classList.add('active');
+                btn.classList.remove('bg-gray-200', 'text-gray-700');
+                btn.classList.add('bg-blue-800', 'text-white');
+            }
+            applyFiltersScopus();
+        }
+
+        function resetFiltersScopus() {
+            activeFiltersScopus = { quartile: [], access: [] };
+            document.querySelectorAll('#quartileFilter .filter-btn, #accessFilter .filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+                btn.classList.add('bg-gray-200', 'text-gray-700');
+                btn.classList.remove('bg-blue-800', 'text-white');
+            });
+            document.getElementById('minAcceptance').value = '';
+            applyFiltersScopus();
+        }
+
+        function performSearchScopus() {
+            const title = document.getElementById('searchTitle').value.trim();
+            const abstract = document.getElementById('searchAbstract').value.trim();
+            if (!title && !abstract) {
+                alert('Masukkan judul atau abstrak terlebih dahulu.');
+                return;
+            }
+            const query = (title + ' ' + abstract).toLowerCase();
+            const stopwords = new Set(['dan','di','ke','dari','yang','untuk','dengan','pada','ini','itu','atau',
+                'dalam','oleh','sebagai','ke','pada','yang','adalah','telah','akan']);
+            const tokens = query.split(/\s+/).filter(w => w.length > 2 && !stopwords.has(w));
+            if (tokens.length === 0) {
+                alert('Kata kunci terlalu pendek atau umum. Coba gunakan istilah spesifik.');
+                return;
+            }
+
+            const scored = SCOPUS_DATA.map(j => {
+                const scopeText = (j.title + ' ' + j.scope_description + ' ' + j.publisher).toLowerCase();
+                let matches = 0;
+                tokens.forEach(token => { if (scopeText.includes(token)) matches++; });
+                const titleLower = j.title.toLowerCase();
+                let titleBonus = 0;
+                tokens.forEach(token => { if (titleLower.includes(token)) titleBonus += 1.5; });
+                const pubLower = j.publisher.toLowerCase();
+                let pubBonus = 0;
+                tokens.forEach(token => { if (pubLower.includes(token)) pubBonus += 0.5; });
+                const rawScore = (matches + titleBonus + pubBonus) / (tokens.length * 1.5);
+                const score = Math.min(rawScore, 1.0);
+                // Tambahkan bonus prioritas untuk 4 publisher utama
+                let priorityBonus = 0;
+                if (PRIORITY_PUBLISHERS.includes(j.publisher)) {
+                    priorityBonus = 0.25;
+                }
+                return { ...j, relevance: Math.min(score + priorityBonus, 1.0), isPriority: PRIORITY_PUBLISHERS.includes(j.publisher) };
+            });
+            scored.sort((a, b) => {
+                if (a.isPriority && !b.isPriority) return -1;
+                if (!a.isPriority && b.isPriority) return 1;
+                return b.relevance - a.relevance;
+            });
+            currentResultsScopus = scored;
+            applyFiltersScopus();
+        }
+
+        function applyFiltersScopus() {
+            const minAcc = parseFloat(document.getElementById('minAcceptance').value);
+            const qFilters = activeFiltersScopus.quartile;
+            const aFilters = activeFiltersScopus.access;
+
+            let filtered = currentResultsScopus.filter(j => {
+                if (qFilters.length > 0 && !qFilters.includes(j.quartile)) return false;
+                if (aFilters.length > 0 && !aFilters.includes(j.open_access_type)) return false;
+                if (!isNaN(minAcc) && minAcc > 0 && j.acceptance_rate < minAcc) return false;
+                return true;
+            });
+            renderResultsScopus(filtered);
+        }
+
+        function renderResultsScopus(results) {
+            const grid = document.getElementById('resultsGridScopus');
+            document.getElementById('resultCountNumberScopus').textContent = results.length;
+
+            if (results.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-2 text-center py-12 text-gray-400">
+                        <i class="fas fa-exclamation-circle text-5xl mb-3 block"></i>
+                        <p class="text-lg">Tidak ada jurnal yang sesuai dengan filter</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = results.map(j => {
+                const accessBadge = j.open_access_type === 'Open Access' ? 'badge-open' :
+                    j.open_access_type === 'Hybrid' ? 'badge-hybrid' : 'badge-sub';
+                const relPercent = (j.relevance * 100).toFixed(1);
+                const priorityBadge = j.isPriority ? `<span class="badge-priority text-xs px-2 py-0.5 rounded-full ml-1"><i class="fas fa-star priority-star mr-0.5"></i> Prioritas</span>` : '';
+                return `
+                    <div class="journal-card bg-white rounded-xl shadow-md overflow-hidden border border-gray-100 flex flex-col">
+                        <div class="p-4 flex-1">
+                            <div class="flex justify-between items-start gap-2">
+                                <div class="flex flex-wrap items-center gap-1">
+                                    <h3 class="font-bold text-blue-900 text-base leading-tight">${j.title}</h3>
+                                    ${priorityBadge}
+                                </div>
+                                <span class="badge-access ${accessBadge} whitespace-nowrap">${j.open_access_type}</span>
+                            </div>
+                            <p class="text-sm text-gray-500 mt-0.5 flex items-center gap-1">
+                                ${j.publisher}
+                                <span class="publisher-tag">${j.quartile}</span>
+                            </p>
+                            <div class="grid grid-cols-2 gap-1 mt-3 text-sm">
+                                <div><span class="text-gray-500">SJR</span> <span class="font-medium">${j.sjr.toFixed(3)}</span></div>
+                                <div><span class="text-gray-500">H-index</span> <span class="font-medium">${j.h_index}</span></div>
+                                <div><span class="text-gray-500">Accept</span> <span class="font-medium">${j.acceptance_rate}%</span></div>
+                                <div><span class="text-gray-500">Issues/thn</span> <span class="font-medium">${j.total_issues_per_year}</span></div>
+                            </div>
+                            <div class="mt-3">
+                                <div class="flex justify-between text-xs text-gray-500">
+                                    <span>Relevansi</span>
+                                    <span class="font-semibold text-blue-800">${relPercent}%</span>
+                                </div>
+                                <div class="relevance-bar mt-0.5"><span style="width:${relPercent}%"></span></div>
+                            </div>
+                        </div>
+                        <div class="px-4 pb-4 pt-0 flex gap-2 border-t border-gray-50 pt-3">
+                            <button onclick="openDetailScopus(${j.id})" class="text-blue-700 hover:text-blue-900 text-sm font-medium flex items-center gap-1">
+                                <i class="fas fa-info-circle"></i> Detail
+                            </button>
+                            <a href="${j.submission_url || j.journal_url}" target="_blank" rel="noopener" class="ml-auto btn-submit text-white text-xs font-bold px-4 py-1.5 rounded-full transition flex items-center gap-1">
+                                <i class="fas fa-paper-plane"></i> Kirim Naskah
+                            </a>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ============================================================
+        //  FUNGSI SINTA
+        // ============================================================
+        document.getElementById('totalSinta').textContent = SINTA_DATA.length;
+        document.getElementById('totalSinta2').textContent = SINTA_DATA.length;
+
+        function toggleFilterSinta(type, btn) {
+            const value = btn.dataset.value;
+            const filterArray = activeFiltersSinta[type];
+            const index = filterArray.indexOf(value);
+            if (index > -1) {
+                filterArray.splice(index, 1);
+                btn.classList.remove('active');
+                btn.classList.add('bg-gray-200', 'text-gray-700');
+                btn.classList.remove('bg-blue-800', 'text-white');
+            } else {
+                filterArray.push(value);
+                btn.classList.add('active');
+                btn.classList.remove('bg-gray-200', 'text-gray-700');
+                btn.classList.add('bg-blue-800', 'text-white');
+            }
+            applyFiltersSinta();
+        }
+
+        function resetFiltersSinta() {
+            activeFiltersSinta = { rank: [] };
+            document.querySelectorAll('#sintaRankFilter .filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+                btn.classList.add('bg-gray-200', 'text-gray-700');
+                btn.classList.remove('bg-blue-800', 'text-white');
+            });
+            document.getElementById('minAccreditation').value = '';
+            applyFiltersSinta();
+        }
+
+        function performSearchSinta() {
+            const title = document.getElementById('searchTitleSinta').value.trim();
+            const abstract = document.getElementById('searchAbstractSinta').value.trim();
+            if (!title && !abstract) {
+                alert('Masukkan judul atau abstrak terlebih dahulu.');
+                return;
+            }
+            const query = (title + ' ' + abstract).toLowerCase();
+            const stopwords = new Set(['dan','di','ke','dari','yang','untuk','dengan','pada','ini','itu','atau',
+                'dalam','oleh','sebagai','ke','pada','yang','adalah','telah','akan']);
+            const tokens = query.split(/\s+/).filter(w => w.length > 2 && !stopwords.has(w));
+            if (tokens.length === 0) {
+                alert('Kata kunci terlalu pendek atau umum. Coba gunakan istilah spesifik.');
+                return;
+            }
+
+            const scored = SINTA_DATA.map(j => {
+                const scopeText = (j.title + ' ' + j.scope_description + ' ' + j.publisher).toLowerCase();
+                let matches = 0;
+                tokens.forEach(token => { if (scopeText.includes(token)) matches++; });
+                const titleLower = j.title.toLowerCase();
+                let titleBonus = 0;
+                tokens.forEach(token => { if (titleLower.includes(token)) titleBonus += 1.5; });
+                const rawScore = (matches + titleBonus) / (tokens.length * 1.5);
+                const score = Math.min(rawScore, 1.0);
+                return { ...j, relevance: score };
+            });
+            scored.sort((a, b) => b.relevance - a.relevance);
+            currentResultsSinta = scored;
+            applyFiltersSinta();
+        }
+
+        function applyFiltersSinta() {
+            const minAcc = document.getElementById('minAccreditation').value;
+            const rankFilters = activeFiltersSinta.rank;
+
+            let filtered = currentResultsSinta.filter(j => {
+                if (rankFilters.length > 0 && !rankFilters.includes(j.rank)) return false;
+                if (minAcc && j.accreditation !== minAcc) return false;
+                return true;
+            });
+            renderResultsSinta(filtered);
+        }
+
+        function renderResultsSinta(results) {
+            const grid = document.getElementById('resultsGridSinta');
+            document.getElementById('resultCountNumberSinta').textContent = results.length;
+
+            if (results.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-2 text-center py-12 text-gray-400">
+                        <i class="fas fa-exclamation-circle text-5xl mb-3 block"></i>
+                        <p class="text-lg">Tidak ada jurnal SINTA yang sesuai dengan filter</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = results.map(j => {
+                const relPercent = (j.relevance * 100).toFixed(1);
+                const accBadge = j.accreditation === 'A' ? 'bg-green-100 text-green-800' :
+                    j.accreditation === 'B' ? 'bg-yellow-100 text-yellow-800' :
+                    'bg-gray-100 text-gray-800';
+                return `
+                    <div class="journal-card bg-white rounded-xl shadow-md overflow-hidden border border-gray-100 flex flex-col">
+                        <div class="p-4 flex-1">
+                            <div class="flex justify-between items-start gap-2">
+                                <h3 class="font-bold text-blue-900 text-base leading-tight">${j.title}</h3>
+                                <span class="sinta-badge">${j.rank}</span>
+                            </div>
+                            <p class="text-sm text-gray-500 mt-0.5 flex items-center gap-1">
+                                ${j.publisher}
+                                <span class="${accBadge} text-xs px-2 py-0.5 rounded-full">${j.accreditation}</span>
+                            </p>
+                            <div class="grid grid-cols-2 gap-1 mt-3 text-sm">
+                                <div><span class="text-gray-500">Accept</span> <span class="font-medium">${j.acceptance_rate}%</span></div>
+                                <div><span class="text-gray-500">Open Access</span> <span class="font-medium">${j.open_access_type}</span></div>
+                            </div>
+                            <div class="mt-3">
+                                <div class="flex justify-between text-xs text-gray-500">
+                                    <span>Relevansi</span>
+                                    <span class="font-semibold text-blue-800">${relPercent}%</span>
+                                </div>
+                                <div class="relevance-bar mt-0.5"><span style="width:${relPercent}%"></span></div>
+                            </div>
+                        </div>
+                        <div class="px-4 pb-4 pt-0 flex gap-2 border-t border-gray-50 pt-3">
+                            <button onclick="openDetailSinta(${j.id})" class="text-blue-700 hover:text-blue-900 text-sm font-medium flex items-center gap-1">
+                                <i class="fas fa-info-circle"></i> Detail
+                            </button>
+                            <a href="${j.submission_url || j.journal_url}" target="_blank" rel="noopener" class="ml-auto bg-green-700 hover:bg-green-600 text-white text-xs font-bold px-4 py-1.5 rounded-full transition flex items-center gap-1">
+                                <i class="fas fa-paper-plane"></i> Kirim Naskah
+                            </a>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ============================================================
+        //  MODAL DETAIL SCOPUS
+        // ============================================================
+        function openDetailScopus(id) {
+            const journal = SCOPUS_DATA.find(j => j.id === id);
+            if (!journal) return;
+            const modal = document.getElementById('detailModal');
+            const content = document.getElementById('modalContent');
+            const accessBadge = journal.open_access_type === 'Open Access' ? 'badge-open' :
+                journal.open_access_type === 'Hybrid' ? 'badge-hybrid' : 'badge-sub';
+            const priorityBadge = PRIORITY_PUBLISHERS.includes(journal.publisher) ?
+                `<span class="badge-priority text-xs px-2 py-0.5 rounded-full ml-2"><i class="fas fa-star priority-star mr-0.5"></i> Prioritas</span>` : '';
+
+            content.innerHTML = `
+                <div class="flex justify-between items-start">
+                    <div>
+                        <h2 class="text-2xl font-bold text-blue-900">${journal.title}</h2>
+                        ${priorityBadge}
+                    </div>
+                    <span class="badge-access ${accessBadge} text-sm px-3 py-1">${journal.open_access_type}</span>
+                </div>
+                <p class="text-gray-600 mt-1">${journal.publisher} · <span class="font-semibold">${journal.quartile}</span></p>
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mt-6">
+                    <div class="bg-blue-50 p-3 rounded"><p class="text-xs text-gray-500">SJR</p><p class="font-semibold">${journal.sjr.toFixed(3)}</p></div>
+                    <div class="bg-blue-50 p-3 rounded"><p class="text-xs text-gray-500">Kuartil</p><p class="font-semibold">${journal.quartile}</p></div>
+                    <div class="bg-blue-50 p-3 rounded"><p class="text-xs text-gray-500">H-index</p><p class="font-semibold">${journal.h_index}</p></div>
+                    <div class="bg-blue-50 p-3 rounded"><p class="text-xs text-gray-500">Acceptance Rate</p><p class="font-semibold">${journal.acceptance_rate}%</p></div>
+                    <div class="bg-blue-50 p-3 rounded"><p class="text-xs text-gray-500">Issues / Tahun</p><p class="font-semibold">${journal.total_issues_per_year}</p></div>
+                    <div class="bg-blue-50 p-3 rounded"><p class="text-xs text-gray-500">Artikel / Issue</p><p class="font-semibold">± ${journal.avg_articles_per_issue}</p></div>
+                </div>
+                <div class="mt-5">
+                    <h4 class="font-semibold text-gray-700">Cakupan Jurnal</h4>
+                    <p class="text-gray-600 text-sm mt-1 leading-relaxed">${journal.scope_description}</p>
+                </div>
+                <div class="mt-6 flex flex-wrap gap-3">
+                    <a href="${journal.journal_url}" target="_blank" rel="noopener" class="bg-blue-800 hover:bg-blue-700 text-white px-5 py-2 rounded-lg transition flex items-center gap-2">
+                        <i class="fas fa-globe"></i> Kunjungi Website
+                    </a>
+                    <a href="${journal.submission_url || journal.journal_url}" target="_blank" rel="noopener" class="btn-submit text-white px-5 py-2 rounded-lg transition flex items-center gap-2">
+                        <i class="fas fa-paper-plane"></i> Kirim Naskah
+                    </a>
+                </div>
+            `;
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // ============================================================
+        //  MODAL DETAIL SINTA
+        // ============================================================
+        function openDetailSinta(id) {
+            const journal = SINTA_DATA.find(j => j.id === id);
+            if (!journal) return;
+            const modal = document.getElementById('detailModal');
+            const content = document.getElementById('modalContent');
+
+            content.innerHTML = `
+                <div class="flex justify-between items-start">
+                    <h2 class="text-2xl font-bold text-blue-900">${journal.title}</h2>
+                    <span class="sinta-badge text-sm px-3 py-1">${journal.rank}</span>
+                </div>
+                <p class="text-gray-600 mt-1">${journal.publisher} · Akreditasi <span class="font-semibold">${journal.accreditation}</span></p>
+                <div class="grid grid-cols-2 gap-4 mt-6">
+                    <div class="bg-blue-50 p-3 rounded"><p class="text-xs text-gray-500">Acceptance Rate</p><p class="font-semibold">${journal.acceptance_rate}%</p></div>
+                    <div class="bg-blue-50 p-3 rounded"><p class="text-xs text-gray-500">Tipe Akses</p><p class="font-semibold">${journal.open_access_type}</p></div>
+                </div>
+                <div class="mt-5">
+                    <h4 class="font-semibold text-gray-700">Cakupan Jurnal</h4>
+                    <p class="text-gray-600 text-sm mt-1 leading-relaxed">${journal.scope_description}</p>
+                </div>
+                <div class="mt-6 flex flex-wrap gap-3">
+                    <a href="${journal.journal_url}" target="_blank" rel="noopener" class="bg-blue-800 hover:bg-blue-700 text-white px-5 py-2 rounded-lg transition flex items-center gap-2">
+                        <i class="fas fa-globe"></i> Kunjungi Website
+                    </a>
+                    <a href="${journal.submission_url || journal.journal_url}" target="_blank" rel="noopener" class="bg-green-700 hover:bg-green-600 text-white px-5 py-2 rounded-lg transition flex items-center gap-2">
+                        <i class="fas fa-paper-plane"></i> Kirim Naskah
+                    </a>
+                </div>
+            `;
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // ============================================================
+        //  MODAL GLOBAL
+        // ============================================================
+        function closeModal() {
+            document.getElementById('detailModal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        // ============================================================
+        //  EVENT BINDING
+        // ============================================================
+        document.getElementById('searchTitle').addEventListener('keydown', (e) => { if (e.key === 'Enter') performSearchScopus(); });
+        document.getElementById('searchAbstract').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); performSearchScopus(); }
+        });
+        document.getElementById('searchTitleSinta').addEventListener('keydown', (e) => { if (e.key === 'Enter') performSearchSinta(); });
+        document.getElementById('searchAbstractSinta').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); performSearchSinta(); }
+        });
+        let timeoutIdScopus, timeoutIdSinta;
+        document.getElementById('minAcceptance').addEventListener('input', () => {
+            clearTimeout(timeoutIdScopus);
+            timeoutIdScopus = setTimeout(applyFiltersScopus, 400);
+        });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+        console.log('✅ Andaz Journal siap!');
+        console.log('📚 Scopus:', SCOPUS_DATA.length, 'jurnal');
+        console.log('🇮🇩 SINTA:', SINTA_DATA.length, 'jurnal');
+        console.log('⭐ Prioritas: Sage, Taylor & Francis, Wolters Kluwer (Lippincott), Emerald');
+    </script>
+</body>
+</html>
